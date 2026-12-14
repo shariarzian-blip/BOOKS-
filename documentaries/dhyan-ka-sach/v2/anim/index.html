@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<title>परमशांति: भ्रम से सत्य तक</title>
+<link rel="stylesheet" href="../../anim/fonts.css">
+<style>html,body{margin:0;background:#000}canvas{display:block;width:100vw;height:auto}</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script src="timeline.js"></script>
+<script src="../../anim/lib.js"></script>
+<script src="scenes2.js"></script>
+<script>
+// संस्करण 2 का इंजन: AI वीडियो/चित्र की पृष्ठभूमि + ऊपर ग्राफ़िक्स। frame(t) async है, क्योंकि फ़्रेम-चित्र लोड होते हैं।
+const cv = document.getElementById('c'), X = cv.getContext('2d');
+const cache = new Map();
+function load(url) {
+  if (cache.has(url)) return cache.get(url);
+  const p = new Promise(res => { const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = url; });
+  cache.set(url, p);
+  if (cache.size > 160) { const k = cache.keys().next().value; if (!k.includes('/imgs/')) cache.delete(k); }
+  return p;
+}
+const FR = 24, CLIP = 10;
+const pad = n => String(n).padStart(4, '0');
+// एक पृष्ठभूमि-खंड का चित्र और उसका कैमरा-परिवर्तन
+async function bgDraw(seg, lt, segD, alpha) {
+  if (!seg) return;
+  let im, sc = 1, ox = 0, oy = 0;
+  if (seg.t === 'v') {
+    const rate = Math.max(.8, Math.min(1, CLIP / Math.max(segD, .1)));
+    const f = Math.min(241, 1 + Math.floor(lt * rate * FR));
+    im = await load(`../media/frames/${seg.s}/${pad(f)}.jpg`);
+    const over = Math.max(0, lt * rate - CLIP + .2); sc = 1 + .012 * over; // वीडियो ख़त्म होने के बाद हल्का ज़ूम जारी
+  } else {
+    im = await load(`../media/imgs/${seg.s}.jpg`);
+    const k = clamp(lt / Math.max(segD, 1)), e = k; const dir = seg.k || 0;
+    if (dir === 0) sc = lerp(1.0, 1.10, e);
+    if (dir === 1) { sc = 1.10; ox = lerp(-50, 50, e); }
+    if (dir === 2) { sc = lerp(1.06, 1.14, e); ox = lerp(40, -40, e); }
+    if (dir === 3) sc = lerp(1.12, 1.02, e);
+  }
+  if (!im) return;
+  const s = Math.max(W / im.width, H / im.height) * sc;
+  const w = im.width * s, h = im.height * s;
+  X.save(); X.globalAlpha = alpha;
+  X.drawImage(im, (W - w) / 2 + ox, (H - h) / 2 + oy, w, h);
+  if (seg.dim) { X.fillStyle = `rgba(4,5,10,${seg.dim})`; X.fillRect(0, 0, W, H); }
+  X.restore();
+}
+// एक अंश की पृष्ठभूमि: खंडों में बाँटकर, बीच में 1 सेकंड का घोल
+async function itemBg(it, lt, alpha) {
+  const list = it.bg || []; const D = it.end - it.start;
+  if (!list.length) return;
+  let cuts = [0];
+  if (list.length > 1) { const first = list[0].t === 'v' ? Math.min(9.4, D * .6) : D / list.length; for (let i = 1; i < list.length; i++) cuts.push(first + (i - 1) * (D - first) / (list.length - 1)); }
+  cuts.push(D);
+  let i = 0; while (i < list.length - 1 && lt >= cuts[i + 1]) i++;
+  const segD = cuts[i + 1] - cuts[i], slt = lt - cuts[i];
+  await bgDraw(list[i], slt, segD, alpha);
+  const XF = 1.0;
+  if (i < list.length - 1 && cuts[i + 1] - lt < XF) {
+    const k = 1 - (cuts[i + 1] - lt) / XF;
+    await bgDraw(list[i + 1], 0, cuts[i + 2] - cuts[i + 1], alpha * ease(k));
+  }
+}
+function findItem(t) { const it = TL.items; let lo = 0, hi = it.length - 1; while (lo < hi) { const m = (lo + hi + 1) >> 1; if (it[m].start <= t) lo = m; else hi = m - 1; } return lo; }
+const noise = [];
+for (let n = 0; n < 4; n++) { const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d'); const d = g.createImageData(256, 256); for (let i = 0; i < d.data.length; i += 4) { const v = Math.random() * 255; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 255; } g.putImageData(d, 0, 0); noise.push(c); }
+window.frame = async function (t) {
+  const idx = findItem(t), b = TL.items[idx], lt = t - b.start, D = b.end - b.start;
+  X.setTransform(1, 0, 0, 1, 0, 0); X.globalAlpha = 1; X.fillStyle = '#000'; X.fillRect(0, 0, W, H);
+  const prev = TL.items[idx - 1], XD = .9;
+  if (prev && lt < XD) {
+    await itemBg(prev, prev.end - prev.start + lt, 1);
+    await itemBg(b, lt, ease(lt / XD));
+  } else await itemBg(b, lt, 1);
+  // दृश्य-ग्राफ़िक्स
+  let a = 1;
+  if (lt < .7) a = ease(clamp(lt / .7));
+  if (D - lt < .5) a = Math.min(a, ease(clamp((D - lt) / .5)));
+  X.save(); X.globalAlpha = a;
+  const fn = S2[b.v] || S2._missing;
+  try { fn(X, lt, D, b); } catch (e) { X.restore(); X.save(); txt(X, 'ERR ' + b.v + ' ' + e.message, 960, 540, 30, { color: '#f55' }); }
+  X.restore();
+  overlay2(X, b, lt, D);
+  // फ़िल्म-लुक: विनेट और दाना
+  const g = X.createRadialGradient(W / 2, H / 2, H * .38, W / 2, H / 2, H * 1.0);
+  g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,.5)'); X.fillStyle = g; X.fillRect(0, 0, W, H);
+  X.save(); X.globalAlpha = .045; X.globalCompositeOperation = 'overlay';
+  const nz = noise[Math.floor(t * 24) % 4], off = Math.floor(t * 24 * 37) % 256;
+  for (let y = -off; y < H; y += 256) for (let x = -((off * 3) % 256); x < W; x += 256) X.drawImage(nz, x, y);
+  X.restore();
+  // शुरुआत और अंत में काले से
+  if (t < 1) { X.fillStyle = `rgba(0,0,0,${1 - ease(t)})`; X.fillRect(0, 0, W, H); }
+  if (TL.total - t < 2.5) { X.fillStyle = `rgba(0,0,0,${ease(1 - (TL.total - t) / 2.5)})`; X.fillRect(0, 0, W, H); }
+};
+window.ready = (async () => {
+  for (const f of ['300', '400', '600', '700']) await document.fonts.load(`${f} 40px Mukta`);
+  await document.fonts.load('400 40px "Rozha One"'); await document.fonts.load('400 40px "Tiro Devanagari Sanskrit"');
+  await document.fonts.ready; window.BAPU = await load('../../anim/assets/bapuji-young.jpg');
+  return true;
+})();
+(async () => { await window.ready; const q = new URLSearchParams(location.search); if (!q.has('render')) await frame(parseFloat(q.get('t') || '0')); })();
+</script>
+</body>
+</html>
