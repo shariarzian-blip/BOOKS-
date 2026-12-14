@@ -1,6 +1,7 @@
 // पढ़ने योग्य पटकथा (script.md) और हिंदी उपशीर्षक (dhyan-ka-sach.hi.srt) बनाती है।
 // चलाना: node docs.mjs   (timeline.json पहले बन चुका हो)
 import { beats, chapters } from './script.mjs';
+import { en } from './en.mjs';
 import { readFileSync, writeFileSync } from 'node:fs';
 
 const TL = JSON.parse(readFileSync('timeline.json', 'utf8'));
@@ -71,4 +72,27 @@ for (const b of beats) {
   for (const p of parts) { const d = t.vo * p.length / total; srt += `${n++}\n${ts(s)} --> ${ts(s + d)}\n${p}\n\n`; s += d; }
 }
 writeFileSync('dhyan-ka-sach.hi.srt', srt);
-console.log('script.md, dhyan-ka-sach.hi.srt', n - 1, 'cues');
+
+// अंग्रेज़ी SRT: वही समय, अनुवाद को वाक्यों में बाँटकर
+let srtEn = '', m = 1;
+for (const b of beats) {
+  if (b.cut) continue;
+  if (!en[b.id]) throw new Error('English missing: ' + b.id);
+  const t = at[b.id];
+  // लंबे वाक्य अल्पविराम पर दो में; फिर हर सबटाइटल अधिकतम दो पंक्तियाँ (~42 अक्षर)
+  const parts = en[b.id].split(/(?<=[.?!:])\s+(?=[A-Z"'])/).filter(Boolean).flatMap(p => {
+    if (p.length <= 84) return [p];
+    const cs = [...p.matchAll(/, /g)].map(x => x.index); if (!cs.length) return [p];
+    const c = cs.reduce((a, x) => Math.abs(x - p.length / 2) < Math.abs(a - p.length / 2) ? x : a);
+    return [p.slice(0, c + 1), p.slice(c + 2)];
+  }).map(p => {
+    if (p.length <= 42) return p;
+    const sp = [...p.matchAll(/ /g)].map(x => x.index);
+    const c = sp.reduce((a, x) => Math.abs(x - p.length / 2) < Math.abs(a - p.length / 2) ? x : a);
+    return p.slice(0, c) + '\n' + p.slice(c + 1);
+  });
+  const total = parts.reduce((a, p) => a + p.length, 0); let s = t.at ?? t.start;
+  for (const p of parts) { const d = t.vo * p.length / total; srtEn += `${m++}\n${ts(s)} --> ${ts(s + d)}\n${p}\n\n`; s += d; }
+}
+writeFileSync('dhyan-ka-sach.en.srt', srtEn);
+console.log('script.md, hi.srt', n - 1, 'cues, en.srt', m - 1, 'cues');
