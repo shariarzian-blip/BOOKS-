@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<title>ध्यान का सच</title>
+<link rel="stylesheet" href="fonts.css">
+<style>
+  html,body{margin:0;background:#000}
+  canvas{display:block;width:100vw;height:auto}
+  #ui{position:fixed;left:8px;bottom:8px;color:#aaa;font:12px monospace}
+</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<div id="ui"></div>
+<script src="timeline.js"></script>
+<script src="lib.js"></script>
+<script src="scenes.js"></script>
+<script>
+// फ़्रेम-इंजन: frame(t) किसी भी समय t (सेकंड) का एक फ़्रेम बनाता है; रेंडरर इसे हर फ़्रेम के लिए बुलाता है।
+const cv = document.getElementById('c'), X = cv.getContext('2d');
+const photo = new Image(); photo.src = 'assets/bapuji-young.jpg';
+window.ASSETS = { photo };
+
+function findItem(t) {
+  const it = TL.items;
+  let lo = 0, hi = it.length - 1;
+  while (lo < hi) { const m = (lo + hi + 1) >> 1; if (it[m].start <= t) lo = m; else hi = m - 1; }
+  return lo;
+}
+
+window.frame = function (t) {
+  const i = findItem(t), b = TL.items[i];
+  const lt = t - b.start, D = b.end - b.start;
+  X.setTransform(1, 0, 0, 1, 0, 0);
+  X.globalAlpha = 1;
+  background(X, t, b.ch);
+  // दृश्य: शुरुआत में फ़ेड-इन, अगर अगला दृश्य अलग है तो अंत में फ़ेड-आउट
+  const prev = TL.items[i - 1], next = TL.items[i + 1];
+  const sameIn = prev && prev.v === b.v && b.v !== 'chapter';
+  const sameOut = next && next.v === b.v && b.v !== 'chapter';
+  let a = 1;
+  if (!sameIn) a = Math.min(a, ease(clamp(lt / 0.6)));
+  if (!sameOut) a = Math.min(a, ease(clamp((D - lt) / 0.45)));
+  X.save(); X.globalAlpha = a;
+  // एक ही दृश्य के लगातार अंश: एक साझा घड़ी (group time)
+  let g0 = i; while (g0 > 0 && TL.items[g0 - 1].v === b.v && b.v !== 'chapter') g0--;
+  let g1 = i; while (g1 < TL.items.length - 1 && TL.items[g1 + 1].v === b.v && b.v !== 'chapter') g1++;
+  const G = { t: t - TL.items[g0].start, D: TL.items[g1].end - TL.items[g0].start, k: i - g0, n: g1 - g0 + 1 };
+  const fn = SCENES[b.v] || SCENES._missing;
+  try { fn(X, lt, D, b, G, t); } catch (e) { X.restore(); X.save(); txt(X, 'ERR ' + b.v + ': ' + e.message, 960, 540, 30, { color: '#f55' }); }
+  X.restore();
+  overlay(X, t, b, lt, D, a);
+  vignette(X);
+};
+
+window.ready = (async () => {
+  await document.fonts.load('400 40px Mukta'); await document.fonts.load('600 40px Mukta');
+  await document.fonts.load('300 40px Mukta'); await document.fonts.load('700 40px Mukta');
+  await document.fonts.load('400 40px "Rozha One"'); await document.fonts.load('400 40px "Tiro Devanagari Sanskrit"');
+  await document.fonts.ready;
+  await new Promise(r => photo.complete ? r() : (photo.onload = r, photo.onerror = r));
+  return true;
+})();
+
+// ब्राउज़र में देखने के लिए: ?t=सेकंड, या ?play
+(async () => {
+  await window.ready;
+  const q = new URLSearchParams(location.search);
+  if (q.has('render')) return;
+  if (q.has('play')) {
+    const t0 = performance.now() - (parseFloat(q.get('play')) || 0) * 1000;
+    const loop = () => { const t = (performance.now() - t0) / 1000; frame(t); document.getElementById('ui').textContent = t.toFixed(1); requestAnimationFrame(loop); };
+    loop();
+  } else frame(parseFloat(q.get('t') || '0'));
+})();
+</script>
+</body>
+</html>
