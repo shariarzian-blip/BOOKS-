@@ -1,0 +1,4 @@
+# Photos and book covers are shown on the page but stay out of this public repository
+yatra/covers/
+yatra/img/bapuji.webp
+__pycache__/

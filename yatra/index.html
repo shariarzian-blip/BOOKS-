@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="hi" data-stage="hero">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>हद से बेहद</title>
+<meta name="claude:search" content="A guided journey in Hindi and English, with more languages being added: Bapuji Dashrathbhai Patel's description of creation, from Earth to Behad, the limitless. A narrated full-screen film drawn live in the browser, with chalk circles over real NASA imagery, then one quiet minute of light, free books and a share link. बेहद की यात्रा, ब्रह्माण्ड, मल्टीवर्स, परमशांति ध्यान.">
+<meta name="description" content="धरती से बेहद तक, लगभग छह मिनट की एक यात्रा, जैसी बापूजी दशरथभाई पटेल बताते हैं। निःशुल्क।">
+<meta name="theme-color" content="#010204">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<style>
+/* रंग: काला आकाश, चॉक का सफ़ेद। रंग केवल मल्टीवर्स में आते हैं; "बेहद" पर पूरा पर्दा शुद्ध सफ़ेद। */
+:root{--ink:#f2f5f9;--soft:#b9c1cc;--dim:#8d97a5;--night:#010204;--line:rgba(236,242,250,.26);--paper:#fff;--dark:#12161b;
+  --text:'Anek Devanagari','Noto Sans Devanagari',system-ui,sans-serif;--hand:'Kalam','Noto Sans Devanagari',cursive;
+  --lh:1.5;--sub:clamp(20px,2.1vw + 11px,29px);--chalk:none;--gx:max(20px,env(safe-area-inset-left),env(safe-area-inset-right));color-scheme:dark}
+*{box-sizing:border-box;min-width:0;margin:0}
+html,body{height:100%;background:var(--night)}
+:lang(ko){word-break:keep-all}:lang(ja){word-break:auto-phrase;line-break:strict}
+body{color:var(--ink);font:400 17px/1.55 var(--text);overflow:hidden;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
+button,a{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:6px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.hand{font-family:var(--hand);padding:.32em .14em;margin:-.32em -.14em;-webkit-mask-image:var(--chalk);mask-image:var(--chalk);-webkit-mask-size:256px;mask-size:256px}
+
+#sky{position:fixed;inset:0;width:100%;height:100%;display:block}
+#touch{position:fixed;inset:0;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+
+/* ऊपर: किस पड़ाव पर हैं, और तीन बटन */
+#top{position:fixed;z-index:5;inset:0 0 auto 0;padding:calc(10px + env(safe-area-inset-top)) var(--gx) 0;transition:opacity .6s,color .8s}
+#segs{display:flex;gap:4px;height:3px;transition:opacity .6s}
+#segs i{flex:var(--n) 1 0;background:rgba(236,242,250,.24);border-radius:3px;overflow:hidden;position:relative;transition:background .8s}
+#segs i::after{content:"";position:absolute;inset:0;background:var(--ink);transform:scaleX(var(--p,0));transform-origin:0 50%;transition:background .8s}
+[dir=rtl] #segs i::after{transform-origin:100% 50%}
+#keys{display:flex;justify-content:flex-end;gap:2px;margin:6px -10px 0;align-items:center}
+#keys button{height:44px;min-width:44px;padding:0 10px;display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:22px;font-size:15px;opacity:.86}
+#keys button:hover{opacity:1}
+#keys svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#keys .grow{flex:1}
+.white #top{color:var(--dark)}.white #segs i{background:rgba(18,22,27,.18)}.white #segs i::after{background:var(--dark)}
+[data-stage=hero] #segs,[data-stage=end] #segs{opacity:0}
+.scrolled #top{opacity:0;pointer-events:none}
+[data-stage=hero] #keys .film,[data-stage=end] #keys .film{display:none}
+[data-stage=film] claude-share{display:none}
+
+/* पहला पर्दा */
+#hero{position:fixed;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;text-align:center;padding:calc(58px + env(safe-area-inset-top)) var(--gx) calc(14px + env(safe-area-inset-bottom));transition:opacity 1s,visibility 0s 1s}
+#hero .sky{min-height:calc(54dvh - 58px - env(safe-area-inset-top));display:flex;flex-direction:column;align-items:center;justify-content:center}
+html:not([data-stage=hero]) #hero{opacity:0;visibility:hidden;pointer-events:none}
+#hero .by{font-size:clamp(15px,1.1vw + 11px,18px);color:var(--soft);line-height:1.4;max-width:min(60ch,100%);text-wrap:balance}
+#hero h1{font-weight:400;text-wrap:balance;max-width:100%;font-size:clamp(62px,min(17vw,17vh),148px);line-height:1.12;margin:-.24em 0 -.26em}
+#hero h1.long{font-size:clamp(42px,min(11.5vw,13vh),104px);line-height:1.08;margin:-.16em 0 -.14em}
+#hero .lead{font-size:clamp(17px,1.1vw + 13px,22px);line-height:var(--lh);max-width:36ch;text-wrap:pretty;color:#e2e7ee}
+#go{margin-top:clamp(18px,3vh,30px);min-height:58px;padding:0 34px;border-radius:30px;background:var(--ink);color:#07090c;font-weight:600;font-size:19px;line-height:1.2;transition:transform .2s,background .2s}
+#go:hover{background:#fff;transform:scale(1.025)}#go[aria-busy=true]{opacity:.7}
+#hero .meta{margin-top:12px;font-size:15px;color:var(--soft)}
+#langs{margin-top:auto;width:100%;max-width:1080px;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 2px;padding-top:18px}
+#langs button{min-height:40px;padding:0 11px;border-radius:20px;font-size:15.5px;line-height:1.3;color:#e9eef5;font-family:system-ui,-apple-system,'Segoe UI','Noto Sans',sans-serif;white-space:nowrap}
+#langs button:hover{background:rgba(255,255,255,.12)}
+#langs button[aria-current=true]{background:rgba(242,245,249,.94);color:#0a0d11}
+@media(max-width:720px){#langs{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;scrollbar-width:none;margin-left:calc(var(--gx)*-1);margin-right:calc(var(--gx)*-1);width:calc(100% + var(--gx)*2);padding-inline:var(--gx);-webkit-mask-image:linear-gradient(90deg,transparent,#000 22px,#000 calc(100% - 22px),transparent);mask-image:linear-gradient(90deg,transparent,#000 22px,#000 calc(100% - 22px),transparent)}#langs::-webkit-scrollbar{display:none}#langs button{min-height:44px;flex:none;background:rgba(6,9,14,.42)}}
+#hero::after{content:"";position:absolute;inset:auto 0 0 0;height:34%;z-index:-1;background:linear-gradient(rgba(1,2,4,0),rgba(1,2,4,.82) 78%)}
+@media(min-aspect-ratio:1/1){#hero .sky{min-height:calc(62dvh - 58px)}#hero .lead{max-width:52ch}}
+@media(max-height:560px){#hero{padding-top:calc(44px + env(safe-area-inset-top))}#hero .lead{max-width:60ch}#go{min-height:48px;margin-top:12px}#hero .meta{display:none}}
+
+/* फ़िल्म के अक्षर */
+#film{position:fixed;inset:0;z-index:2;pointer-events:none;transition:color .9s}
+.white #film{color:var(--dark)}
+#film>*{position:absolute}
+#lock{inset-inline:var(--gx);top:calc(84px + env(safe-area-inset-top));text-align:center}
+#lock .hand{font-size:clamp(33px,3.1vw + 21px,58px);line-height:1.2}
+#lock p{font-size:clamp(16px,.8vw + 12px,20px);line-height:1.4;color:var(--soft);text-wrap:balance}
+#name{left:0;top:0;white-space:nowrap;line-height:1.3}
+#mark{left:0;top:0;font-size:14.5px;line-height:1.25;white-space:nowrap;color:var(--ink);background:rgba(1,2,4,.66);padding:3px 9px;border-radius:12px}
+#sub{inset-inline:var(--gx);bottom:calc(72px + env(safe-area-inset-bottom));min-height:calc(var(--sub)*var(--lh)*2.6);display:flex;align-items:center;justify-content:center;text-align:center}
+#sub p{font-size:var(--sub);line-height:var(--lh);max-width:27em;text-wrap:balance;font-weight:400}
+#sci{inset-inline:var(--gx);bottom:calc(16px + env(safe-area-inset-bottom));text-align:center;font-size:14.5px;line-height:1.42;color:var(--soft)}
+#sci span{display:inline-block;max-width:58ch;text-wrap:balance}
+#big{inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+#big .hand{font-size:clamp(92px,25vw,270px);line-height:1.25;color:#0f1317}
+#big p{font-size:clamp(18px,1.4vw + 13px,28px);color:#3b444e}
+#num{position:fixed;z-index:2;pointer-events:none;top:0;left:0;right:0;margin:0;padding-inline:0;text-align:center;font:400 clamp(72px,9vw + 44px,176px)/1.2 var(--hand);color:#fff}
+#still{inset:0}
+#still p{position:absolute;inset-inline:var(--gx);top:66%;text-align:center;font-size:clamp(23px,2vw + 15px,36px);line-height:var(--lh);opacity:0;transition:opacity 1.8s;text-wrap:balance}
+#still p.on{opacity:1}
+#stay{position:fixed;z-index:5;inset-inline:0;bottom:calc(22px + env(safe-area-inset-bottom));display:flex;justify-content:center;gap:10px;flex-wrap:wrap;transition:opacity .8s}
+#stay button{min-height:46px;padding:0 20px;border-radius:24px;border:1px solid var(--line);font-size:16px;color:var(--soft);background:rgba(0,0,0,.35)}
+#stay button:hover{color:var(--ink);border-color:var(--soft)}
+#hold{left:50%;top:50%;transform:translate(-50%,-50%);width:76px;height:76px;border-radius:50%;background:rgba(4,6,9,.62);display:grid;place-items:center;opacity:0;transition:opacity .25s}
+.paused #hold{opacity:1}#hold svg{width:30px;height:30px;fill:var(--ink);margin-inline-start:4px}
+@media(min-aspect-ratio:1/1){
+  #lock{inset-inline:max(4.6vw,28px) auto;top:50%;transform:translateY(-58%);width:min(27vw,340px);text-align:start}
+  #sub{bottom:calc(46px + env(safe-area-inset-bottom));min-height:calc(var(--sub)*var(--lh)*2)}#sub p{max-width:40em}
+  #sci{inset-inline:auto max(4.6vw,28px);bottom:auto;top:50%;transform:translateY(-50%);width:min(23vw,280px);text-align:start}
+  #still p{top:70%}
+}
+@media(min-aspect-ratio:1/1) and (max-width:900px){#lock .hand{font-size:28px}#lock p{font-size:14px}#sci{font-size:13px}#sub{bottom:18px}}
+
+/* अंत: वही धरती, और आगे की राह */
+#end{position:fixed;inset:0;z-index:4;overflow-y:auto;overscroll-behavior:contain;opacity:0;visibility:hidden;transition:opacity 1.2s}
+[data-stage=end] #end{opacity:1;visibility:visible}
+#end .gap{height:min(64dvh,620px);display:flex;align-items:flex-end;justify-content:center;pointer-events:none}
+#end .gap h2{font:400 clamp(34px,4.6vw + 18px,76px)/1.25 var(--hand);text-align:center;padding:0 var(--gx) 10px}
+#end .body{background:linear-gradient(transparent,var(--night) 130px);padding:18px 0 calc(40px + env(safe-area-inset-bottom))}
+.band{padding:clamp(26px,4vw,52px) max(5vw,20px)}.in{max-width:1080px;margin:0 auto}
+.give{text-align:center}.give p{font-size:clamp(19px,1.2vw + 15px,25px);line-height:var(--lh);max-width:32ch;margin:0 auto 20px;text-wrap:balance}
+.give .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{min-height:56px;padding:8px 26px;border-radius:28px;display:inline-flex;align-items:center;justify-content:center;gap:10px;font-weight:600;font-size:18px;line-height:1.25;text-decoration:none;text-align:center}
+.btn.a{background:var(--ink);color:#07090c}.btn.a:hover{background:#fff}.btn.b{border:1.5px solid var(--line)}.btn.b:hover{border-color:var(--ink)}
+.btn svg{width:22px;height:22px;fill:currentColor;flex:none}
+#end h3{font:400 clamp(27px,1.6vw + 21px,42px)/1.3 var(--hand);margin-bottom:14px}
+.next{display:grid;gap:clamp(26px,4vw,60px);grid-template-columns:minmax(0,1fr)}
+@media(min-width:860px){.next{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}}
+.book{display:grid;grid-template-columns:minmax(0,132px) minmax(0,1fr);gap:20px;align-items:center;text-decoration:none}
+.book img,.book .cover{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:4px;background:#10151c;display:block}
+.book .cover{display:grid;place-items:center;padding:10px;text-align:center;font:400 19px/1.3 var(--hand);border:1px solid var(--line)}
+.book b{display:block;font-weight:600;font-size:20px;line-height:1.35}.book span{color:var(--soft);display:block;margin-top:6px}.book u{text-underline-offset:4px;display:inline-block;margin-top:12px;font-weight:600;color:var(--ink)}
+.ways{list-style:none;padding:0}.ways a{display:block;padding:15px 0;border-top:1px solid var(--line);text-decoration:none}.ways li:last-child a{border-bottom:1px solid var(--line)}
+.ways b{font-weight:600;font-size:18.5px;display:block;line-height:1.4}.ways span{color:var(--soft);display:block;line-height:1.45}.ways a:hover b{text-decoration:underline;text-underline-offset:4px}
+.map ol{list-style:none;padding:0;display:grid;gap:0}
+.map li{display:grid;grid-template-columns:54px minmax(0,1.1fr) minmax(0,1fr);gap:4px 18px;align-items:center;padding:13px 0;border-top:1px solid var(--line)}
+.map li:last-child{border-bottom:1px solid var(--line)}
+.map svg{width:50px;height:50px;fill:none;stroke:var(--ink);stroke-width:1.5}.map b{font-weight:600;font-size:18.5px;line-height:1.35;display:block}.map span{color:var(--soft);line-height:1.4;display:block}
+@media(max-width:560px){.map li{grid-template-columns:44px minmax(0,1fr)}.map li>span{grid-column:2}.map svg{width:40px;height:40px}}
+.who{display:grid;gap:22px 34px;grid-template-columns:minmax(0,1fr);align-items:center}
+@media(min-width:720px){.who.pic{grid-template-columns:minmax(0,430px) minmax(0,1fr)}}
+.who img{width:100%;max-width:430px;aspect-ratio:3/2;object-fit:cover;border-radius:4px;display:block}.who p{max-width:58ch;margin-bottom:.8em}
+.note{color:var(--soft);font-size:15px;line-height:1.55}.note p{max-width:76ch;margin-bottom:.8em}
+details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;font-size:17px}details summary::before{content:"+";width:1.2em;font-weight:400}details[open] summary::before{content:"–"}
+#full p{max-width:62ch;margin-bottom:.9em;color:#dfe5ec}
+#menu{position:fixed;inset:0;z-index:9;background:rgba(1,2,4,.96);overflow-y:auto;padding:calc(18px + env(safe-area-inset-top)) max(6vw,20px) 40px}
+#menu .in{max-width:760px}#menu ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(150px,45%),1fr));gap:2px 10px;margin-top:10px}
+#menu li button{width:100%;text-align:start;min-height:52px;font-size:19px;padding:6px 10px;border-radius:10px;font-family:system-ui,-apple-system,'Segoe UI','Noto Sans',sans-serif}
+#menu li button:hover{background:rgba(255,255,255,.09)}#menu li button[aria-current=true]{background:var(--ink);color:#090c10}
+#menu .x{margin-inline-start:auto;display:flex;min-width:48px;min-height:48px;align-items:center;justify-content:center;font-size:30px;line-height:1}
+@media(prefers-reduced-motion:reduce){*{transition-duration:.01s!important}}
+</style>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<div id="touch" aria-hidden="true"></div>
+
+<div id="top">
+  <div id="segs" aria-hidden="true"></div>
+  <div id="keys">
+    <button id="bPrev" class="film" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button id="bPlay" class="film" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5v14M15.5 5v14"/></svg></button>
+    <button id="bNext" class="film" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    <span class="grow"></span>
+    <button id="bSound" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.500 9.500z"/><path class="w" d="M15.500 9a4.200 4.200 0 010 6M18 6.500a7.800 7.800 0 010 11"/><path class="m" d="M16 9.500l5 5M21 9.500l-5 5"/></svg></button>
+    <button id="bLang" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><path d="M3.500 12h17M12 3.500c3 3 3 14 0 17M12 3.500c-3 3-3 14 0 17"/></svg><span id="langName">हिन्दी</span></button>
+    <claude-share hidden><button id="bShare" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8 7.500L12 3.500l4 4M6 11.500H5v8.500h14v-8.500h-1"/></svg></button></claude-share>
+  </div>
+</div>
+
+<header id="hero"><div class="sky">
+  <p class="by" data-t="ui.by"></p>
+  <h1 class="hand" id="title" data-t="ui.title">हद से बेहद</h1>
+  <p class="lead" data-t="ui.lead"></p>
+  <button id="go" type="button" data-t="ui.go"></button>
+  <p class="meta" data-t="ui.meta"></p></div>
+  <nav id="langs" aria-label="Language"></nav>
+</header>
+
+<main id="film" aria-live="off">
+  <div id="lock"><p class="hand" id="lockT"></p><p id="lockG"></p></div>
+  <div id="name" class="hand"></div>
+  <div id="mark"></div>
+  <div id="big" hidden><p class="hand" id="bigT"></p><p id="bigG"></p></div>
+  <div id="still" hidden></div>
+  <div id="sub"><p></p></div>
+  <div id="sci"><span></span></div>
+  <div id="hold"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.500v15l12.500-7.500z"/></svg></div>
+</main>
+<div id="num" class="hand" hidden></div>
+<div id="stay" hidden><button id="bLonger" type="button" data-t="ui.longer"></button><button id="bOn" type="button" data-t="ui.onward"></button></div>
+
+<section id="end" tabindex="-1">
+  <div class="gap"><h2 class="hand" data-t="end.shanti"></h2></div>
+  <div class="body">
+    <div class="band give"><div class="in"><p data-t="end.give"></p><div class="row">
+      <a class="btn a" id="wa" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.200a9.700 9.700 0 00-8.300 14.700L2.300 21.800l5-1.300A9.700 9.700 0 1012 2.200zm0 1.800a7.900 7.900 0 11-4 14.700l-.4-.2-2.700.7.7-2.600-.2-.4A7.900 7.900 0 0112 4zm-3.200 3.800c-.2 0-.5.1-.7.4-.3.300-1 1-1 2.300 0 1.400 1 2.700 1.100 2.900.1.200 2 3.200 4.900 4.300 2.400 1 2.900.8 3.400.7.5 0 1.700-.7 1.900-1.300.2-.7.2-1.200.2-1.300-.1-.2-.3-.2-.6-.4l-1.900-.9c-.3-.1-.5-.1-.7.1l-.8 1.100c-.2.2-.3.2-.6.1-.3-.2-1.200-.5-2.200-1.400-.8-.7-1.400-1.600-1.600-1.900-.1-.3 0-.4.1-.6l.5-.5.3-.5c.1-.2 0-.4 0-.5L10 8.200c-.2-.4-.4-.4-.6-.4z"/></svg><span data-t="end.whatsapp"></span></a>
+      <button class="btn b" id="copy" type="button" data-t="end.copy"></button></div></div></div>
+    <div class="band"><div class="in next">
+      <div><h3 class="hand" data-t="end.read"></h3><div id="books"></div></div>
+      <div><h3 class="hand" data-t="end.go"></h3><ul class="ways" id="ways"></ul></div></div></div>
+    <div class="band map"><div class="in"><h3 class="hand" data-t="end.map"></h3><ol id="levels"></ol></div></div>
+    <div class="band"><div class="in who"><img id="photo" alt="" hidden><div><h3 class="hand" data-t="end.who"></h3><p data-t="end.who1"></p><p data-t="end.who2"></p></div></div></div>
+    <div class="band note"><div class="in"><p data-t="end.source"></p><p data-t="end.science"></p><details id="full"><summary data-t="end.full"></summary><div></div></details><p style="margin-top:20px"><button class="btn b" id="again" type="button" data-t="end.again"></button></p></div></div>
+  </div>
+</section>
+
+<div id="menu" role="dialog" aria-modal="true" aria-labelledby="menuT" hidden><div class="in"><button class="x" id="menuX" type="button">×</button><h2 class="hand" id="menuT" style="font-weight:400;font-size:34px;line-height:1.3" data-t="ui.choose"></h2><ul id="menuL"></ul></div></div>
+<p class="sr" id="say" aria-live="polite"></p>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
