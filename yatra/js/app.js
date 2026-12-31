@@ -36,8 +36,8 @@ function fonts(code) {
   root.style.setProperty('--text', `'${a}','Anek Latin',system-ui,'Noto Sans',sans-serif`); root.style.setProperty('--hand', `'${b}','Kalam','${a}',cursive`); root.style.setProperty('--lh', LINE[code] || 1.5);
 }
 const num = (n) => { try { return new Intl.NumberFormat(L.code === 'fil' ? 'en' : L.code, { numberingSystem: DIGITS[L.code] || 'latn' }).format(n); } catch { return String(n); } };
-async function setLang(code, { save = true } = {}) {
-  const first = !L; root.dataset.loading = '1'; let d; try { d = await fetch(`lang/${code}.json`).then((r) => { if (!r.ok) throw 0; return r.json(); }); } catch { if (code === 'en') throw new Error('lang'); return setLang('en', { save: false }); } finally { delete root.dataset.loading; }
+let want = ''; async function setLang(code, { save = true } = {}) {
+  want = code; root.dataset.loading = '1'; let d; for (let k = 1; !d; k++) { try { d = await fetch(`lang/${code}.json`).then((r) => { if (!r.ok) throw 0; return r.json(); }); } catch { await new Promise((r) => setTimeout(r, Math.min(5000, 700 * k))); } if (want !== code) return; } const first = !L; delete root.dataset.loading;
   const at = film && mode === 'film' ? where() : null; L = d; root.lang = code; root.dir = RTL.has(code) ? 'rtl' : 'ltr'; fonts(code); if (save) { store.set('yatra-lang', code); try { history.replaceState(null, '', '#' + code); } catch { /* फ़्रेम में रोक हो सकती है */ } }
   document.querySelectorAll('[data-t]').forEach((e) => { const v = get(L, e.dataset.t); e.textContent = v ?? ''; e.hidden = v == null || v === ''; });
   $('title').classList.toggle('long', [...L.ui.title].length > 13); fit(); foot(); size(); $('langName').textContent = LANGS.find((l) => l[0] === code)[1]; document.title = L.ui.title; $('go').disabled = false;
@@ -45,7 +45,7 @@ async function setLang(code, { save = true } = {}) {
   $('bLang').setAttribute('aria-label', `${L.ui.choose}: ${LANGS.find((l) => l[0] === code)[1]}`); $('langs').setAttribute('aria-label', L.ui.choose);
   document.querySelectorAll('[data-code]').forEach((b) => b.setAttribute('aria-current', b.dataset.code === code)); const cur = $('langs').querySelector('[aria-current=true]'); if (cur && !first) cur.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' }); else if (cur) $('langs').scrollLeft = Math.max(0, cur.offsetLeft - $('langs').clientWidth / 2 + cur.offsetWidth / 2);
   $('bigT').textContent = L.behad.t; $('bigG').textContent = L.behad.g; $('still').replaceChildren(...L.beats.still.map((x) => Object.assign(document.createElement('p'), { textContent: x })));
-  rebuild(); if (at) seek(film.beats[at.id].t0 + at.off * (film.beats[at.id].t1 - film.beats[at.id].t0)); ending(); shown = {}; sound.hush(); sound.prefetch(L.voice ? `voice/${code}.mp3` : null); if (mode === 'film') hold = performance.now() + 8000;
+  rebuild(); if (at) { const p = playing; seek(film.beats[at.id].t0 + at.off * (film.beats[at.id].t1 - film.beats[at.id].t0)); if (!p) play(false); } if (mode === 'end') t = endT = Math.max(t, film.beats.change.lines[2].e + 6); ending(); shown = {}; sound.hush(); sound.prefetch(L.voice ? `voice/${code}.mp3` : null); if (mode === 'film') hold = performance.now() + 8000;
 }
 let heroTop = 0; // पहले पर्दे के शब्द जहाँ ख़त्म हों, धरती उसके नीचे से उठे
 // शीर्षक: छोटा एक पंक्ति में, लंबा दो में, चाहे लिपि कोई भी हो
@@ -53,7 +53,7 @@ function fit() { const h = $('title'), long = h.classList.contains('long'); h.st
 // नाम, कथन और विज्ञान की पंक्तियाँ इस भाषा और इस पर्दे पर कितनी जगह लेती हैं; गोला बची हुई जगह में बैठता है
 let space = null;
 function foot() {
-  const wide = innerWidth >= innerHeight * .85, sci = $('sci'), se = sci.firstElementChild, su = $('sub').firstElementChild, was = [se.textContent, su.textContent, $('lockT').textContent, $('lockG').textContent]; let m = 0, top = 56, h = 0;
+  const wide = innerWidth >= innerHeight, sci = $('sci'), se = sci.firstElementChild, su = $('sub').firstElementChild, was = [se.textContent, su.textContent, $('lockT').textContent, $('lockG').textContent]; let m = 0, top = 56, h = 0;
   if (!wide) { for (const k in L.sci) { se.textContent = `${L.ui.science} ${L.sci[k]}`; m = Math.max(m, sci.offsetHeight); } for (const j in L.terms) { $('lockT').textContent = L.terms[j].t; $('lockG').textContent = L.terms[j].g; top = Math.max(top, $('lock').getBoundingClientRect().bottom); } }
   root.style.setProperty('--foot', Math.max(72, m + 26) + 'px');
   for (const b of ['brahmand', 'stars', 'maha', 'param', 'again', 'multiverse', 'had']) for (const x of L.beats[b]) { su.textContent = x; h = Math.max(h, su.offsetHeight); }
@@ -72,14 +72,15 @@ let lock = null; async function wake(on) { try { if (on && navigator.wakeLock &&
 
 // ---------- शुरू और अंत ----------
 // धीमे नेटवर्क पर दृश्य तुरंत शुरू होता है, पर पहली पंक्ति आवाज़ आने तक रुकी रहती है; कुछ सेकंड में न आए तो पंक्तियाँ अपने समय से चलती हैं
-let hold = 0; const waiting = () => { if (!hold) return false; if (!L.voice || sound.voice || sound.failed || performance.now() > hold) { hold = 0; return false; } return true; };
+let deaf = 0, hold = 0; // deaf: शुरू के बटन पर दोहरी छुअन अगले पड़ाव पर न ले जाए
+  const waiting = () => { if (!hold) return false; if (!L.voice || sound.voice || sound.failed || performance.now() > hold) { hold = 0; return false; } return true; };
 function begin() {
   if (mode !== 'hero' || !film) return; sound.start().catch(() => { /* बिना ध्वनि के भी चले */ });
-  mode = root.dataset.stage = 'film'; t = 0; ptr = 0; shown = {}; hold = performance.now() + 8000; play(true); $('bPlay').focus({ preventScroll: true });
+  deaf = performance.now() + 900; mode = root.dataset.stage = 'film'; t = 0; ptr = 0; shown = {}; hold = performance.now() + 8000; play(true); $('bPlay').focus({ preventScroll: true });
 }
 let endT = 0, raise = 0, raiseTo = 0; // अंत में धरती शीर्षक के ठीक ऊपर बैठे, चाहे पर्दा छोटा हो
 const settle = () => { const { Rp, y } = place(innerWidth, innerHeight, space), h = $('endT').getBoundingClientRect(), top = h.top + $('end').scrollTop; raiseTo = clamp((y + .84 * Rp - (top + h.height * .55)) / innerHeight, 0, .2); };
-function finish() { if (mode === 'end') return; playing = false; t = endT = Math.max(t, film.beats.change.lines[2].e + 6); sound.hush(); mode = root.dataset.stage = 'end'; root.classList.remove('white', 'wtop', 'paused'); for (const id of ['stay', 'num', 'big', 'still']) $(id).hidden = true; for (const id of ['sub', 'lock', 'sci', 'name', 'mark']) op($(id), 0); $('end').scrollTop = 0; $('end').focus({ preventScroll: true }); wake(false); raise = 0; settle(); }
+function finish() { if (mode === 'end') return; playing = false; t = endT = Math.max(t, film.beats.change.lines[2].e + 6); sound.hush(); mode = root.dataset.stage = 'end'; root.classList.remove('white', 'wtop', 'paused'); for (const id of ['stay', 'num', 'big', 'still']) $(id).hidden = true; for (const id of ['sub', 'lock', 'sci', 'name', 'mark']) op($(id), 0); $('end').scrollTop = 0; $('end').inert = true; /* आख़िरी पड़ाव पर छूने से WhatsApp वाला बटन अपने आप न दबे */ setTimeout(() => { $('end').inert = false; $('end').focus({ preventScroll: true }); }, 900); wake(false); sound.keep?.pause(); /* अंत के पन्ने पर फ़ोन अपने समय से सो सके */ raise = 0; settle(); }
 function again() { root.classList.remove('scrolled'); mode = root.dataset.stage = 'film'; still = 66; rebuild(); seek(0); play(true); $('bPlay').focus({ preventScroll: true }); }
 
 // ---------- अक्षरों को पर्दे पर रखना ----------
@@ -100,7 +101,7 @@ function paint(ui, info) {
   set('sci', ui.sci ? ui.sci.k : '', (k) => { lockOf = null; if (k) $('sci').firstElementChild.textContent = `${L.ui.science} ${L.sci[k]}`; }); op($('sci'), ui.sci && L.sci[ui.sci.k] ? ui.sci.a * room(info, 'sci') : 0);
   const nm = $('name'); if (ui.name) { const tx = L.names[ui.name.k]; set('name', ui.name.k, () => { nm.textContent = tx; nm.style.fontSize = '100px'; nm._w = Math.max(40, nm.offsetWidth - 28) / 100; }); const size = Math.min(Rp * .66, Rp * 1.5 / nm._w) * (L.code === 'ur' ? .68 : 1); nm.style.fontSize = size.toFixed(1) + 'px'; nm.style.transform = `translate(${cx.toFixed(1)}px,${cy.toFixed(1)}px) translate(-50%,-50%) rotate(-2deg)`; const cut = ((1 - ui.name.w) * 100).toFixed(1); nm.style.clipPath = rtl ? `inset(-20% -5% -20% ${cut}%)` : `inset(-20% ${cut}% -20% -5%)`; }
   op(nm, ui.name ? ui.name.a : 0);
-  const mk = $('mark'); if (ui.you > 0) { set('mark', L.code, () => { mk.textContent = L.ui.you; }); const c = info.circles.filter(Boolean).filter((q) => Math.hypot(q.p[0] - info.you[0], q.p[1] - info.you[1]) < 30).sort((a, b) => a.r - b.r)[0]; const r = c && c.r < 60 ? c.r : 9; const w = mk.offsetWidth || 70, right = info.you[0] + r + 8 + w < innerWidth - 12; mk.style.setProperty('--d', (right ? -(r + 8) : w + r + 8) + 'px'); mk.classList.toggle('dot', !c); mk.style.transform = `translate(${clamp(right ? info.you[0] + r + 8 : info.you[0] - r - 8 - w, 8, Math.max(8, innerWidth - w - 8)).toFixed(1)}px,${(info.you[1] - 12).toFixed(1)}px)`; } op(mk, (ui.you || 0) * (1 - (ui.name ? ui.name.a : 0)));
+  const mk = $('mark'); if (ui.you > 0) { set('mark', L.code, () => { mk.textContent = L.ui.you; }); const c = info.circles.filter(Boolean).filter((q) => Math.hypot(q.p[0] - info.you[0], q.p[1] - info.you[1]) < 30).sort((a, b) => a.r - b.r)[0]; const r = c && c.r < 60 ? c.r : 9; const w = mk.offsetWidth || 70, right = info.you[0] + r + 8 + w < (info.portrait === false ? Math.min(innerWidth - 12, cx + Rp * 1.02) : innerWidth - 12); mk.style.setProperty('--d', (right ? -(r + 8) : w + r + 8) + 'px'); mk.classList.toggle('dot', !c); mk.style.transform = `translate(${clamp(right ? info.you[0] + r + 8 : info.you[0] - r - 8 - w, 8, Math.max(8, innerWidth - w - 8)).toFixed(1)}px,${(info.you[1] - 12).toFixed(1)}px)`; } op(mk, (ui.you || 0) * (1 - (ui.name ? ui.name.a : 0)));
   const nu = $('num'); nu.hidden = !ui.num; if (ui.num) { set('num', ui.num.v, (v) => { nu.textContent = num(v); }); nu.style.fontSize = Math.max(20, info.rm * (ui.num.v > 9 ? .92 : 1.12)).toFixed(1) + 'px'; nu.style.transform = `translateY(calc(${cy.toFixed(0)}px - 50%))`; nu.style.opacity = ui.num.a; }
   const bg = $('big'); bg.hidden = !ui.big; if (ui.big) bg.style.opacity = ui.big.a;
   const st = $('still'); st.hidden = ui.still < 0; $('stay').hidden = ui.still < 0; if (ui.still >= 0) { const b = film.beats.still; let k = -1; b.lines.forEach((q, i) => { if (t >= q.t - .1) k = i; }); if (k >= 0 && t > Math.min(b.lines[k].e + 4.5, b.lines[k + 1] ? b.lines[k + 1].t - 2 : 1e9)) k = -1; set('still', k, (v) => [...st.children].forEach((p, i) => p.classList.toggle('on', i === v))); $('stay').style.opacity = ui.still < 4 || ui.still > still - 10 ? 1 : .7; $('bLonger').hidden = still > 70 && ui.still < still - 10; }
@@ -116,12 +117,12 @@ function tick(now) {
   if (mode === 'end' && $('end').scrollTop > innerHeight * .8) return;
   const f = mode === 'hero' ? { u: 0, t: wall, ui: {} } : film.frame(t, wall); f.you = you; f.heroTop = heroTop; if (mode === 'end') { raise += (raiseTo - raise) * Math.min(1, dt * 1.8); f.raise = raise; } if (mode === 'film') f.gap = gap(); if (reduced.matches && mode === 'film') calm(f);
   lum += ((shown.white ? 1 : 0) - lum) * Math.min(1, dt * 5); if (f.gap) f.gap.lum = lum;
-  if (stage) { adapt(dt); const info = stage.draw(f); if (mode === 'film') paint(f.ui, info); } else if (mode === 'film') paint(f.ui, flat());
+  if (stage) { adapt(dt); const info = stage.draw(f); if (mode === 'film') paint(f.ui, info); } else if (mode === 'film') paint(f.ui, flat(f));
 }
 // कम हलचल चाहने वालों के लिए: लगातार ज़ूम नहीं, ठहरे हुए पड़ाव
 const STOPS = [0, 1, 2, 2.45, 3, 4, 5, 5.3, 6, 7];
 function calm(f) { let i = 0; while (i < STOPS.length - 2 && f.u > STOPS[i + 1]) i++; const x = clamp((f.u - STOPS[i]) / (STOPS[i + 1] - STOPS[i])); f.u = STOPS[x < .5 ? i : i + 1]; $('sky').style.opacity = clamp((Math.abs(x - .5) - .02) * 9); f.breath = { r: 1, hue: 0, mix: 0, flash: 0, n: 0 }; }
-const flat = () => { const { Rp, y } = place(innerWidth, innerHeight, space); return { Rp, centre: [innerWidth / 2, y], you: [innerWidth / 2, y], circles: [], bg: 0, rm: Rp * .4 }; };
+const flat = (f) => { const { Rp, y } = place(innerWidth, innerHeight, space); return { Rp, centre: [innerWidth / 2, y], you: [innerWidth / 2, y], circles: [], bg: Math.max(f.veil.white, f.veil.iris > 1.4 ? 1 : 0), top: f.veil.white, rm: Rp * .4 }; };
 // धीमे फ़ोन पर चित्र थोड़ा हल्का होता है। हल्का करने से भी गति न बढ़े (जैसे 30 फ़्रेम वाला पर्दा या बैटरी-बचत), तो पूरा साफ़ चित्र लौट आता है
 function adapt(dt) { if (settled || dt <= 0 || dt >= .5) return; nF++; slow += dt; if (nF < 45 && slow < 2.5) return; const m = slow / nF; nF = slow = 0;
   if (before && m > before.m * .86) { scale = before.scale; before = null; settled = true; base(); size(); return; } before = null; if (m > .030 && ratio > .62) { before = { m, scale }; scale *= m > .06 ? .68 : .8; base(); size(); } }
@@ -149,15 +150,15 @@ const hindi = () => { if (L.code === 'hi') return ''; try { return ' · ' + new 
 
 // ---------- जोड़ना ----------
 function wire() {
-  const mk = (c, n) => { const b = el('button', { type: 'button', textContent: n, lang: c }); b.dataset.code = c; b.onclick = () => { menu(false); if (c !== L?.code) setLang(c); }; return b; };
+  const mk = (c, n) => { const b = el('button', { type: 'button', textContent: n, lang: c }); b.dataset.code = c; b.onclick = () => { menu(false); if (c !== want) setLang(c); }; return b; };
   $('langs').replaceChildren(...LANGS.map(([c, n]) => mk(c, n))); $('menuL').replaceChildren(...LANGS.map(([c, n]) => el('li', {}, mk(c, n))));
   $('go').onclick = begin; $('bLang').onclick = () => menu(true); $('menuX').onclick = () => menu(false); $('bPrev').onclick = () => step(-1); $('bNext').onclick = () => step(1); $('bPlay').onclick = () => play(!playing); $('again').onclick = again;
   $('end').addEventListener('scroll', () => root.classList.toggle('scrolled', mode === 'end' && $('end').scrollTop > 60), { passive: true }); $('bSound').onclick = () => { sound.setMuted(!sound.muted); mute(); }; $('bOn').onclick = () => { seek(film.beats.return.t0); $('bPlay').focus({ preventScroll: true }); }; $('bLonger').onclick = () => { const b = film.beats.still, into = t - b.t0; still += 240; rebuild(); t = film.beats.still.t0 + into; ptr = film.cues.findIndex((c) => c.t >= t); };
-  $('copy').onclick = async () => { const u = link(); try { await navigator.clipboard.writeText(u); $('copy').textContent = L.end.copied; } catch { $('copy').textContent = u; } setTimeout(() => { $('copy').textContent = L.end.copy; }, 2600); };
+  $('copy').onclick = async () => { const u = link(); try { await navigator.clipboard.writeText(u); $('copy').textContent = L.end.copied; } catch { const a = el('textarea', { value: u }); document.body.append(a); a.select(); const ok = document.execCommand('copy'); a.remove(); $('copy').textContent = ok ? L.end.copied : L.end.copy; } setTimeout(() => { $('copy').textContent = L.end.copy; }, 2600); };
   // व्हाट्सऐप स्टेटस जैसा: दाएँ छुएँ तो आगे, बाएँ छुएँ तो पीछे, दबाए रखें तो रुके
-  let down = 0, held = false, tm = 0; const pad = $('touch'); pad.addEventListener('pointerdown', () => { const S = film && film.beats.still; if (mode !== 'film' || (playing && t >= S.t0 && t < S.t1)) return; // मौन के मिनट में पर्दा छूने से कुछ नहीं होता; नीचे के दो बटन चलते हैं
+  let down = 0, held = false, tm = 0; const pad = $('touch'); pad.addEventListener('pointerdown', (e) => { if (!e.isPrimary) return; const S = film && film.beats.still; if (mode !== 'film' || performance.now() < deaf || waiting() || (playing && t >= S.t0 && t < S.t1)) return; // मौन के मिनट में पर्दा छूने से कुछ नहीं होता; नीचे के दो बटन चलते हैं
     down = performance.now(); held = false; tm = setTimeout(() => { if (playing) { held = true; play(false); } }, 260); });
-  const up = (e) => { clearTimeout(tm); if (mode !== 'film' || !down) return; const q = performance.now() - down; down = 0; if (held) { held = false; return play(true); } if (e.type === 'pointercancel') return; if (!playing) return play(true); if (q < 420 && e.pointerType !== 'mouse') step((e.clientX / innerWidth > .30) !== (root.dir === 'rtl') ? 1 : -1); else if (e.pointerType === 'mouse') play(false); }; pad.addEventListener('pointerup', up); pad.addEventListener('pointercancel', up); pad.addEventListener('contextmenu', (e) => e.preventDefault());
+  const up = (e) => { if (!e.isPrimary) return; clearTimeout(tm); if (mode !== 'film' || !down) return; const q = performance.now() - down; down = 0; if (held) { held = false; return play(true); } if (e.type === 'pointercancel') return; if (!playing) return play(true); if (q < 420 && e.pointerType !== 'mouse') step((e.clientX / innerWidth > .30) !== (root.dir === 'rtl') ? 1 : -1); else if (e.pointerType === 'mouse') play(false); }; pad.addEventListener('pointerup', up); pad.addEventListener('pointercancel', up); pad.addEventListener('contextmenu', (e) => e.preventDefault());
   addEventListener('keydown', (e) => { if (!$('menu').hidden) { if (e.key === 'Escape') menu(false); return; } if (e.metaKey || e.ctrlKey || e.altKey) return; if (mode === 'film') { const f = root.dir === 'rtl' ? -1 : 1; if (e.key === ' ' && e.target.tagName !== 'BUTTON') { e.preventDefault(); play(!playing); } else if (e.key === 'ArrowRight') step(f); else if (e.key === 'ArrowLeft') step(-f); } });
   const relayout = () => { base(); fit(); foot(); size(); if (mode === 'end') settle(); }; addEventListener('resize', relayout); document.fonts?.addEventListener?.('loadingdone', relayout); document.addEventListener('visibilitychange', () => { if (document.hidden) { if (playing) play(false); else sound.pause(true); } else if (mode === 'end') sound.pause(false); });
   $('sky').addEventListener('webglcontextlost', (e) => e.preventDefault()); $('sky').addEventListener('webglcontextrestored', openStage); addEventListener('hashchange', () => { const h = location.hash.slice(1); if (LANGS.some((l) => l[0] === h) && h !== L.code) setLang(h); });
@@ -171,9 +172,9 @@ function grain() { // चॉक के अक्षरों की परत: �
   x.lineCap = 'round'; for (let i = 0; i < 620; i++) { x.globalAlpha = .06 + r() * .30; x.lineWidth = .5 + r() * 1.3; const a = r() * n, b = r() * n, l = 10 + r() * 46; x.beginPath(); x.moveTo(a, b); x.lineTo(a + l * .93, b - l * .36); x.stroke(); }
   root.style.setProperty('--chalk', `url(${c.toDataURL('image/png')})`); }
 
-async function openStage() { try { stage = await createStage($('sky'), { quality: (navigator.deviceMemory && navigator.deviceMemory <= 3) ? 'low' : 'high' }); size(); } catch (e) { console.warn(e); stage = null; } }
+let langReady = null; async function openStage() { try { stage = await createStage($('sky'), { after: langReady.then(() => sound.pre?.bytes).catch(() => {}), quality: (navigator.deviceMemory && navigator.deviceMemory <= 3) ? 'low' : 'high' }); size(); } catch (e) { console.warn(e); stage = null; } }
 (async () => {
-  root.dataset.stage = 'hero'; try { grain(); } catch { /* सादे अक्षर */ } wire(); mute(); base(); const langReady = setLang(pick(), { save: false });
+  root.dataset.stage = 'hero'; try { grain(); } catch { /* सादे अक्षर */ } wire(); mute(); base(); langReady = setLang(pick(), { save: false });
   fetch('data/books.json').then((r) => (r.ok ? r.json() : {})).then((b) => { BOOKS = b; if (L) ending(); }).catch(() => {});
   await openStage();
   await langReady; requestAnimationFrame(tick); root.dataset.ready = '1';

@@ -45,12 +45,12 @@ const CHART = [[1, .86, .25], [.36, .46, .95], [.35, .82, .42], [.72, .50, .36],
 
 // बड़ा गोला पर्दे पर कहाँ और कितना बड़ा रहे: ऊपर नाम (space.top) और नीचे कथन (space.bottom) की जगह छोड़कर
 export function place(w, h, space) {
-  const portrait = w < h * .85; let Rp = portrait ? Math.min(.445 * w, .285 * h) : Math.min(.33 * h, .3 * w), y = h * (portrait ? .445 : .435);
+  const portrait = w < h; let Rp = portrait ? Math.min(.445 * w, .285 * h) : Math.min(.33 * h, .205 * w), y = h * (portrait ? .445 : .435);
   if (space) { const a = space.top, b = h - space.bottom; Rp = Math.min(Rp, Math.max(60, (b - a) / 2.2)); y = clamp(y, a + 1.1 * Rp, Math.max(a + 1.1 * Rp, b - 1.1 * Rp)); }
   return { portrait, Rp, y };
 }
 
-export async function createStage(canvas, { quality = 'high', days = (Date.now() - Date.UTC(2000, 0, 1, 12)) / 864e5, base = '' } = {}) {
+export async function createStage(canvas, { quality = 'high', days = (Date.now() - Date.UTC(2000, 0, 1, 12)) / 864e5, base = '', after = null } = {}) {
   const gl = canvas.getContext('webgl2', { antialias: false, alpha: false, powerPreference: 'high-performance', preserveDrawingBuffer: false });
   if (!gl) return null;
   const low = quality === 'low';
@@ -161,8 +161,8 @@ export async function createStage(canvas, { quality = 'high', days = (Date.now()
     soulN = out.length / 4; souls = vao([new Float32Array(out), 4]);
   }
   const textures = (async () => {
-    await Promise.all([load('day', 'day2k.webp'), load('lights', 'lights2k.webp'), load('clouds', 'clouds1k.webp')]); earthReady = 1;
-    if (!low) { await Promise.all([load('day', 'day4k.webp'), load('lights', 'lights4k.webp'), load('clouds', 'clouds2k.webp')]).catch(() => {}); }
+    const get = (n, f, k = 1) => load(n, f).catch(() => k < 5 && new Promise((r) => setTimeout(r, 1500 * k)).then(() => get(n, f, k + 1))); const more = [get('lights', 'lights2k.webp'), get('clouds', 'clouds1k.webp')]; await get('day', 'day2k.webp'); earthReady = 1; await Promise.all(more);
+    if (!low) { await after; await Promise.all([load('day', 'day4k.webp'), load('lights', 'lights4k.webp'), load('clouds', 'clouds2k.webp')]).catch(() => {}); }
   })();
 
   // ---- नाप ----
