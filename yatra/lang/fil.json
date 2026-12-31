@@ -1,0 +1,561 @@
+{
+ "code": "fil",
+ "name": "Filipino",
+ "ui": {
+  "by": "Isang paglalakbay sa kaalaman ni Bapuji Dashrathbhai Patel",
+  "title": "Lampas sa bawat hangganan",
+  "lead": "Minsan, isang batang lalaking nakayapak ang nagtanong sa langit. Dinala siya ng sagot lampas sa mga bituin, at lampas pa sa multiberso.",
+  "go": "Simulan ang paglalakbay",
+  "meta": "Mga {n} minuto, may tunog",
+  "choose": "Piliin ang iyong wika",
+  "you": "Narito ka",
+  "science": "Agham:",
+  "prev": "Bumalik",
+  "next": "Susunod",
+  "pause": "I-pause",
+  "play": "I-play",
+  "sound": "Tunog",
+  "close": "Isara",
+  "longer": "Manatili nang 4 na minuto pa",
+  "onward": "Magpatuloy"
+ },
+ "beats": {
+  "earth": [
+   "Mula sa malayo, kay ganda ng Daigdig na ito."
+  ],
+  "child": [
+   "Ngunit sa ibaba, sa nakapapasong lupa, nakatayo nang nakayapak ang isang munting batang lalaki.",
+   "Nakita na niya ang gutom. Nakita na niya ang pagdurusa. At tinanong niya ang langit:",
+   "“Diyos ko, bakit Ka lumikha ng ganitong mundo?”"
+  ],
+  "answer": [
+   "Lumaki ang batang iyon, at tinawag siyang Bapuji Dashrathbhai Patel.",
+   "At ang sagot na natagpuan niya ay hindi mula sa Daigdig na ito."
+  ],
+  "chalk": [
+   "Taong 1998. Isang ashram sa Ahmedabad, India.",
+   "Sa pisara, gumuguhit si Bapuji ng mga bilog gamit ang tisa.",
+   "Isang bilog sa labas ng isa, at isa pa sa labas niyon.",
+   "Sabi niya, hindi niya ito nabasa. Nakita niya ito.",
+   "Halika, sundan natin paitaas ang mga bilog na iyon."
+  ],
+  "brahmand": [
+   "Ang unang bilog.",
+   "Ang ating Araw, at ang bawat planetang umiikot sa paligid nito.",
+   "Tinatawag ito ni Bapuji na isang Brahmand.",
+   "Ang lumikha nito: si Shiv, ang walang anyo."
+  ],
+  "stars": [
+   "Ngayon, tumingala ka.",
+   "Bawat bituin ay isa ring Araw.",
+   "At bawat Araw na iyon ay isang Brahmand."
+  ],
+  "maha": [
+   "Ang ikalawang bilog.",
+   "Ang ating buong galaxy: ang Maha Brahmand.",
+   "Sa gitna nito, isinusulat ni Bapuji ang isang pangalan: Maha Shiv."
+  ],
+  "param": [
+   "Ang ikatlong bilog.",
+   "Di-mabilang na galaxy, sama-sama: ang Param Maha Brahmand.",
+   "Ito ang ating uniberso."
+  ],
+  "again": [
+   "Sabi ni Bapuji, hindi ito ang unang pagkakataong nabuo ang ating uniberso.",
+   "Maraming beses na itong nabuo at naglaho, at muling nabuo."
+  ],
+  "multiverse": [
+   "Ang ikaapat na bilog.",
+   "Sa itaas ng uniberso, isang mas dakilang uniberso.",
+   "Sa itaas niyon, isa pang higit na dakila.",
+   "Labimpitong patong ng paglikha.",
+   "Sama-sama, bumubuo ang mga ito ng isang multiberso."
+  ],
+  "had": [
+   "Ganito kalawak.",
+   "Gayunman, sabi ni Bapuji, maging ito ay Had: ang may hangganan.",
+   "Sapagkat dito, anumang nabuo ay maglalaho balang araw."
+  ],
+  "peedhi": [
+   "Sabi ni Bapuji, hindi rin iisa ang multiberso. Walang katapusan ang bilang ng mga ito.",
+   "Sa itaas ng mga ito ay sunod-sunod na henerasyon ng mga tagapaglikha.",
+   "Ang una.",
+   "Ang ikalawa.",
+   "Ang ikatlo.",
+   "Bilog sa labas ng bilog, hanggang sa ikadalawampu’t isang henerasyon.",
+   "At lampas pa roon?"
+  ],
+  "behad": [
+   "Behad."
+  ],
+  "light": [
+   "Ang walang anumang hangganan.",
+   "Doon, sabi ni Bapuji, walang kapanganakan, at walang kamatayan.",
+   "Tanging Param Prakash, ang kataas-taasang liwanag: dalisay, puti, tahimik.",
+   "Ang pinagmulan ng lahat ng paglikha.",
+   "Nasa liwanag na ito ang Kataas-taasang Ama ng lahat: ang Almighty Authority."
+  ],
+  "you": [
+   "At ikaw?",
+   "Hindi ikaw ang katawang ito.",
+   "Ikaw ay isang kaluluwa.",
+   "Isang tuldok ng dalisay na puting liwanag."
+  ],
+  "rest": [
+   "Marahan mong ipikit ang iyong mga mata.",
+   "Sa loob ng isang minuto, magpahinga ka lamang sa liwanag na ito."
+  ],
+  "still": [
+   "Hindi ako ang katawang ito.",
+   "Ako ay isang kaluluwa.",
+   "Sa pagitan ng aking mga kilay, isang tuldok ng dalisay na puting liwanag.",
+   "Sa dalisay na liwanag ng Paramdham, sa pag-alaala sa Kataas-taasang Ama.",
+   "Walang pagnanais. Ganap na katahimikan.",
+   "Behad ki Paramshanti.",
+   "Behad ki Param Maha Shanti, para sa lahat ng kaluluwa."
+  ],
+  "return": [
+   "Dahan-dahan mong imulat ang iyong mga mata.",
+   "Tumingin ka sa ibaba. Ito pa rin ang dating Daigdig.",
+   "Ngunit ngayon, may isa pang liwanag doon: ang sa iyo."
+  ],
+  "change": [
+   "Sabi ni Bapuji: hindi pagkawasak, kundi pagbabago.",
+   "Kapag sama-samang taglay ng daan-daang libong kaluluwa ang matibay na pasya para sa Paramshanti,",
+   "maaaring magbago ang buong mundo."
+  ],
+  "give": [
+   "Minsan, isang batang lalaking nakayapak ang nagtanong sa langit.",
+   "Ang sagot na natagpuan niya ay isang pagpapala:",
+   "para sa bawat paang may nakatusok pang tinik hanggang ngayon.",
+   "Ipasa mo ang pagpapalang ito sa isang tao."
+  ],
+  "shanti": [
+   "Behad ki Paramshanti."
+  ]
+ },
+ "terms": {
+  "1": {
+   "t": "Brahmand",
+   "g": "Isang solar system at ang mga pinong mundo nito"
+  },
+  "2": {
+   "t": "Maha Brahmand",
+   "g": "Bilyon-bilyong Brahmand: isang buong galaxy"
+  },
+  "3": {
+   "t": "Param Maha Brahmand",
+   "g": "Di-mabilang na galaxy: ang ating uniberso"
+  },
+  "4": {
+   "t": "Multiberso",
+   "g": "Uniberso sa itaas ng uniberso, sa labimpitong patong"
+  }
+ },
+ "names": {
+  "shiv": "Shiv",
+  "mahashiv": "Maha Shiv",
+  "had": "Had"
+ },
+ "behad": {
+  "t": "Behad",
+  "g": "Walang hangganan. Walang katapusan."
+ },
+ "sci": {
+  "brahmand": "Mahigit 6,000 planeta na ang natagpuan sa paligid ng ibang mga bituin. Hindi pa nakukumpirma kung may buhay sa mga ito.",
+  "maha": "May humigit-kumulang 100 hanggang 400 bilyong bituin ang Milky Way. Inilabas noong 2022 ang unang larawan ng black hole sa gitna nito.",
+  "param": "Humigit-kumulang 93 bilyong light-year ang lapad ng bahagi ng unibersong kayang maobserbahan.",
+  "again": "May mga iminungkahing modelo ng unibersong paulit-ulit na nabubuo, ngunit wala pang napapatunayan.",
+  "multiverse": "Ang multiberso ay isang hipotesis. Wala pang ebidensiya para rito."
+ },
+ "end": {
+  "shanti": "Paramshanti",
+  "shantiG": "Kataas-taasang kapayapaan",
+  "give": "Ibigay mo ang liwanag na ito sa isang tao.",
+  "whatsapp": "Ipadala sa WhatsApp",
+  "copy": "Kopyahin ang link",
+  "copied": "Nakopya na ang link",
+  "share": "Isang paglalakbay mula sa Daigdig hanggang sa Behad, ang walang hangganan, ayon sa paglalarawan ni Bapuji Dashrathbhai Patel. Maglaan ka ng ilang minuto para dito.",
+  "read": "Magbasa pa",
+  "bookNote": "Aklat ni Bapuji Dashrathbhai Patel, libre",
+  "openBook": "Buksan ang aklat",
+  "go": "Ang susunod na hakbang",
+  "site": "Lahat ng libreng aklat at aral",
+  "siteNote": "paramshantiblogs.org, sa Filipino",
+  "night": "Live na meditasyon sa gabi kasama si Shri Anant Patel",
+  "morning": "Live na meditasyon sa umaga kasama si Smt Sakshi Patel",
+  "localTime": "Sa YouTube, {t} sa oras mo",
+  "course": "Ang libreng 10-araw na kurso",
+  "courseNote": "Behad Ka Param Gyan, mula sa unang araw",
+  "map": "Ang buong mapa, ayon sa paglalarawan ni Bapuji",
+  "levels": [
+   [
+    "Brahmand",
+    "Isang solar system at ang mga pinong mundo nito",
+    "Lumikha: Shiv"
+   ],
+   [
+    "Maha Brahmand",
+    "Isang buong galaxy",
+    "Lumikha: Maha Shiv"
+   ],
+   [
+    "Param Maha Brahmand",
+    "Isang buong uniberso",
+    "Lumikha: Param Maha Shiv"
+   ],
+   [
+    "Multiberso",
+    "Labimpitong patong ng paglikha, G1 hanggang G17",
+    "Lumikha: ang panginoon ng unang henerasyon"
+   ],
+   [
+    "Ang mga henerasyon",
+    "Sa itaas ng walang katapusang mga multiberso, mga henerasyon ng mga tagapaglikha",
+    "May sariling panginoon ang bawat henerasyon"
+   ],
+   [
+    "Behad",
+    "Walang hangganan, walang katapusan, kataas-taasang liwanag",
+    "Ang Kataas-taasang Ama ng lahat: ang Almighty Authority"
+   ]
+  ],
+  "who": "Sino si Bapuji?",
+  "photo": "Bapuji Dashrathbhai Patel",
+  "who1": "Si Bapuji Dashrathbhai Patel ay isang espirituwal na guro mula sa Gujarat, India. Ipinanganak siya noong ika-13 ng Disyembre 1956 sa nayon ng Akhaj, sa distrito ng Mehsana. Naging abogado siya para sa income tax sa Ahmedabad bago niya inialay ang kanyang buhay sa meditasyon at sa Behad Ka Param Gyan, ang kataas-taasang kaalaman tungkol sa walang hangganan.",
+  "who2": "Noong 1997, itinatag niya ang Vishwa Parivartak Iswariya Vidhyalay sa Chenpur, Ahmedabad. Ngayon, ipinagpapatuloy nina Shri Anant Patel at Smt Sakshi Patel ang kanyang gawain. Libre ang kaalamang ito para sa bawat kaluluwa.",
+  "source": "Ang paglalarawan ng paglikha sa paglalakbay na ito ay sariling salaysay ni Bapuji Dashrathbhai Patel tungkol sa kanyang naranasan. Bahagi ng salaysay na iyon ang bawat guhit ng tisa. Hindi ito inihaharap ng pahinang ito bilang napatunayan nang agham; ang mga nasukat ng agham ay hiwalay na nakasulat sa maliliit na titik.",
+  "science": "Tunay na kuha ng NASA ang Daigdig, ang mga ulap nito at ang mga ilaw nito sa gabi. Nasa tinatayang direksiyon nila ngayong araw ang mga planeta; binago ang mga distansiya at laki upang makita ang mga ito. Iginuhit sa kompyuter ang Araw, ang iba pang planeta, ang mga bituin, ang galaxy, ang uniberso at ang multiberso. Isang diwa ang ipinahahayag ng mga puting liwanag sa huling tagpo; hindi ito bilang ng mga tao.",
+  "full": "Basahin ang buong teksto",
+  "again": "Panoorin muli ang paglalakbay",
+  "bookEn": "Sa Ingles"
+ },
+ "voice": {
+  "earth": [
+   [
+    0.35,
+    3.83
+   ]
+  ],
+  "child": [
+   [
+    4.69,
+    12.87
+   ],
+   [
+    13.98,
+    20.33
+   ],
+   [
+    21.4,
+    24.83
+   ]
+  ],
+  "answer": [
+   [
+    25.69,
+    30.54
+   ],
+   [
+    31.51,
+    35.59
+   ]
+  ],
+  "chalk": [
+   [
+    36.45,
+    40.88
+   ],
+   [
+    41.96,
+    46.22
+   ],
+   [
+    47.33,
+    51.61
+   ],
+   [
+    52.72,
+    57.17
+   ],
+   [
+    58.14,
+    61.55
+   ]
+  ],
+  "brahmand": [
+   [
+    62.41,
+    63.6
+   ],
+   [
+    64.66,
+    68.65
+   ],
+   [
+    69.73,
+    72.8
+   ],
+   [
+    73.69,
+    77.33
+   ]
+  ],
+  "stars": [
+   [
+    78.19,
+    79.94
+   ],
+   [
+    81.05,
+    83.45
+   ],
+   [
+    84.49,
+    87.58
+   ]
+  ],
+  "maha": [
+   [
+    88.44,
+    89.66
+   ],
+   [
+    90.71,
+    94.24
+   ],
+   [
+    95.35,
+    101.0
+   ]
+  ],
+  "param": [
+   [
+    101.86,
+    103.04
+   ],
+   [
+    104.09,
+    109.91
+   ],
+   [
+    111.02,
+    113.14
+   ]
+  ],
+  "again": [
+   [
+    114.0,
+    119.9
+   ],
+   [
+    120.88,
+    125.52
+   ]
+  ],
+  "multiverse": [
+   [
+    126.38,
+    127.83
+   ],
+   [
+    128.94,
+    133.25
+   ],
+   [
+    134.34,
+    137.78
+   ],
+   [
+    138.89,
+    141.06
+   ],
+   [
+    142.17,
+    146.24
+   ]
+  ],
+  "had": [
+   [
+    147.1,
+    148.4
+   ],
+   [
+    149.51,
+    155.89
+   ],
+   [
+    156.79,
+    161.09
+   ]
+  ],
+  "peedhi": [
+   [
+    161.95,
+    169.21
+   ],
+   [
+    170.32,
+    174.84
+   ],
+   [
+    175.87,
+    176.57
+   ],
+   [
+    177.56,
+    178.27
+   ],
+   [
+    179.23,
+    180.1
+   ],
+   [
+    181.2,
+    185.93
+   ],
+   [
+    187.039,
+    188.109
+   ]
+  ],
+  "behad": [
+   [
+    188.969,
+    189.749
+   ]
+  ],
+  "light": [
+   [
+    190.609,
+    192.599
+   ],
+   [
+    193.149,
+    198.749
+   ],
+   [
+    199.859,
+    208.799
+   ],
+   [
+    209.909,
+    212.459
+   ],
+   [
+    213.569,
+    219.969
+   ]
+  ],
+  "you": [
+   [
+    220.829,
+    221.529
+   ],
+   [
+    222.639,
+    224.669
+   ],
+   [
+    225.779,
+    227.919
+   ],
+   [
+    229.029,
+    232.829
+   ]
+  ],
+  "rest": [
+   [
+    233.689,
+    236.639
+   ],
+   [
+    237.749,
+    243.139
+   ]
+  ],
+  "still": [
+   [
+    243.999,
+    246.319
+   ],
+   [
+    247.429,
+    249.649
+   ],
+   [
+    250.759,
+    257.399
+   ],
+   [
+    258.509,
+    265.359
+   ],
+   [
+    266.469,
+    270.619
+   ],
+   [
+    271.729,
+    273.809
+   ],
+   [
+    274.919,
+    280.119
+   ]
+  ],
+  "return": [
+   [
+    280.979,
+    283.739
+   ],
+   [
+    284.849,
+    288.849
+   ],
+   [
+    289.879,
+    294.869
+   ]
+  ],
+  "change": [
+   [
+    295.729,
+    300.949
+   ],
+   [
+    302.059,
+    309.469
+   ],
+   [
+    310.529,
+    313.279
+   ]
+  ],
+  "give": [
+   [
+    314.139,
+    318.829
+   ],
+   [
+    319.939,
+    323.119
+   ],
+   [
+    324.229,
+    328.219
+   ],
+   [
+    329.329,
+    332.459
+   ]
+  ],
+  "shanti": [
+   [
+    333.319,
+    335.379
+   ]
+  ]
+ }
+}

@@ -24,7 +24,7 @@
    "Seen from afar, how beautiful this Earth is."
   ],
   "child": [
-   "But down below, on burning ground, a small boy stood barefoot.",
+   "But down below, on scorching earth, a small boy stood barefoot.",
    "He had seen hunger. He had seen pain. And he asked the sky:",
    "“God, why did You make a world like this?”"
   ],
@@ -36,7 +36,7 @@
    "1998. An ashram in Ahmedabad, India.",
    "On a blackboard, Bapuji drew circles in chalk.",
    "One around another, and another around that.",
-   "He says he had not read this. He had seen it.",
+   "He says he did not read this; he saw it.",
    "Come, let us rise along those very circles."
   ],
   "brahmand": [
@@ -61,7 +61,7 @@
    "This is our universe."
   ],
   "again": [
-   "Bapuji says this is not the universe’s first time.",
+   "Bapuji says this is not the first time the universe has been made.",
    "It has been made and unmade many times, and made again."
   ],
   "multiverse": [
@@ -77,7 +77,7 @@
    "For here, whatever is made is one day unmade."
   ],
   "peedhi": [
-   "Nor is there only one multiverse. They are infinite.",
+   "Nor is there only one multiverse, Bapuji says. Their number is infinite.",
    "Above them rise generations of creators.",
    "The first.",
    "The second.",
@@ -90,7 +90,7 @@
   ],
   "light": [
    "That which has no limit.",
-   "Where there is no birth, and no death.",
+   "Where, Bapuji says, there is no birth, and no death.",
    "Only Param Prakash, the supreme light: pure, white, silent.",
    "The source of all creation.",
    "In this light is the Supreme Father of all: the Almighty Authority."
@@ -121,14 +121,14 @@
   ],
   "change": [
    "Bapuji says: not destruction, but transformation.",
-   "When hundreds of thousands of souls hold the resolve of Paramshanti together,",
+   "When hundreds of thousands of souls join in one resolve, Paramshanti,",
    "the whole world can change."
   ],
   "give": [
    "A barefoot boy once asked the sky a question.",
    "The answer he found is a blessing:",
    "for every foot that still has a thorn in it.",
-   "Pass it on to one person."
+   "Pass this blessing on to one person."
   ],
   "shanti": [
    "Behad ki Paramshanti."
@@ -170,6 +170,7 @@
  },
  "end": {
   "shanti": "Paramshanti",
+  "shantiG": "Supreme peace",
   "give": "Give this light to one person.",
   "whatsapp": "Send on WhatsApp",
   "copy": "Copy the link",
@@ -186,7 +187,7 @@
   "localTime": "On YouTube, {t} in your time",
   "course": "The free 10-day course",
   "courseNote": "Behad Ka Param Gyan, from day one",
-  "map": "The whole map",
+  "map": "The whole map, as Bapuji describes it",
   "levels": [
    [
     "Brahmand",
@@ -224,7 +225,7 @@
   "who1": "Bapuji Dashrathbhai Patel is a spiritual teacher from Gujarat, India. He was born on 13 December 1956 in the village of Akhaj, in Mehsana district. He was an income tax advocate in Ahmedabad before he gave his life to meditation and to Behad Ka Param Gyan, the supreme knowledge of the limitless.",
   "who2": "In 1997 he founded Vishwa Parivartak Iswariya Vidhyalay at Chenpur, Ahmedabad. Today Shri Anant Patel and Smt Sakshi Patel carry his work forward. This knowledge is free for every soul.",
   "source": "The description of creation in this journey is Bapuji Dashrathbhai Patel’s own account of what he has experienced. Every line drawn in chalk belongs to that account. This page does not present it as established science; what science has measured is given separately, in small text.",
-  "science": "The Earth, its clouds and its night lights are real NASA imagery. The planets stand roughly in the directions they are in today; distances and sizes are changed so that they can be seen. The galaxy, the universe and the multiverse are computer drawings. The white lights in the last scene express an idea; they are not a count of people.",
+  "science": "The Earth, its clouds and its night lights are real NASA imagery. The planets stand roughly in the directions they are in today; distances and sizes are changed so that they can be seen. The Sun, the other planets, the stars, the galaxy, the universe and the multiverse are computer drawings. The white lights in the last scene express an idea; they are not a count of people.",
   "full": "Read the full text",
   "again": "Watch the journey again",
   "bookEn": "In English"
@@ -239,321 +240,321 @@
   "child": [
    [
     5.19,
-    10.32
+    11.2
    ],
    [
-    11.43,
-    16.96
+    12.31,
+    17.84
    ],
    [
-    17.97,
-    20.96
+    18.85,
+    21.84
    ]
   ],
   "answer": [
    [
-    21.82,
-    26.06
+    22.7,
+    26.94
    ],
    [
-    27.17,
-    29.79
+    28.05,
+    30.67
    ]
   ],
   "chalk": [
    [
-    30.65,
-    34.58
+    31.53,
+    35.46
    ],
    [
-    35.69,
-    38.96
+    36.57,
+    39.84
    ],
    [
-    39.91,
-    42.92
+    40.79,
+    43.8
    ],
    [
-    44.03,
-    47.54
+    44.91,
+    48.63
    ],
    [
-    48.65,
-    52.24
+    49.74,
+    53.33
    ]
   ],
   "brahmand": [
    [
-    53.1,
-    53.87
+    54.19,
+    54.96
    ],
    [
-    54.83,
-    57.95
+    55.92,
+    59.04
    ],
    [
-    58.96,
-    61.54
+    60.05,
+    62.63
    ],
    [
-    62.56,
-    64.87
+    63.65,
+    65.96
    ]
   ],
   "stars": [
    [
-    65.73,
-    66.31
+    66.82,
+    67.4
    ],
    [
-    67.35,
-    68.82
+    68.44,
+    69.91
    ],
    [
-    69.72,
-    71.83
+    70.81,
+    72.92
    ]
   ],
   "maha": [
    [
-    72.69,
-    74.04
+    73.78,
+    75.13
    ],
    [
-    74.91,
-    77.96
+    76.0,
+    79.05
    ],
    [
-    78.89,
-    82.93
+    79.98,
+    84.02
    ]
   ],
   "param": [
    [
-    83.79,
-    84.66
+    84.88,
+    85.75
    ],
    [
-    85.57,
-    89.82
+    86.66,
+    90.91
    ],
    [
-    90.79,
-    92.24
+    91.88,
+    93.33
    ]
   ],
   "again": [
    [
-    93.1,
-    97.51
+    94.19,
+    99.28
    ],
    [
-    98.42,
-    102.67
+    100.19,
+    104.44
    ]
   ],
   "multiverse": [
    [
-    103.53,
-    104.53
+    105.3,
+    106.3
    ],
    [
-    105.64,
-    108.82
+    107.41,
+    110.59
    ],
    [
-    109.56,
-    111.65
+    111.33,
+    113.42
    ],
    [
-    112.64,
-    114.86
+    114.41,
+    116.63
    ],
    [
-    115.62,
-    118.46
+    117.39,
+    120.23
    ]
   ],
   "had": [
    [
-    119.32,
-    120.12
+    121.09,
+    121.89
    ],
    [
-    121.23,
-    126.49
+    123.0,
+    128.26
    ],
    [
-    127.41,
-    131.31
+    129.18,
+    133.08
    ]
   ],
   "peedhi": [
    [
-    132.17,
-    136.72
+    133.94,
+    140.46
    ],
    [
-    137.79,
-    141.01
+    141.53,
+    144.75
    ],
    [
-    141.95,
-    142.49
+    145.69,
+    146.23
    ],
    [
-    143.24,
-    143.79
+    146.98,
+    147.53
    ],
    [
-    144.57,
-    145.14
+    148.31,
+    148.88
    ],
    [
-    146.03,
-    149.77
+    149.77,
+    153.51
    ],
    [
-    150.88,
-    151.99
+    154.62,
+    155.73
    ]
   ],
   "behad": [
    [
-    152.85,
-    153.52
+    156.59,
+    157.26
    ]
   ],
   "light": [
    [
-    154.38,
-    156.25
+    158.12,
+    159.99
    ],
    [
-    157.36,
-    159.9
+    161.1,
+    165.57
    ],
    [
-    160.93,
-    167.38
+    166.6,
+    173.05
    ],
    [
-    168.11,
-    171.55
+    173.78,
+    177.22
    ],
    [
-    172.66,
-    177.98
+    178.33,
+    183.65
    ]
   ],
   "you": [
    [
-    178.84,
-    179.44
+    184.51,
+    185.11
    ],
    [
-    180.55,
-    181.88
+    186.22,
+    187.55
    ],
    [
-    182.78,
-    184.31
+    188.45,
+    189.98
    ],
    [
-    185.19,
-    187.57
+    190.86,
+    193.24
    ]
   ],
   "rest": [
    [
-    188.43,
-    190.32
+    194.1,
+    195.99
    ],
    [
-    191.19,
-    194.28
+    196.86,
+    199.95
    ]
   ],
   "still": [
    [
-    195.14,
-    196.73
+    200.81,
+    202.4
    ],
    [
-    197.67,
-    198.7
+    203.34,
+    204.37
    ],
    [
-    199.739,
-    203.849
+    205.41,
+    209.52
    ],
    [
-    204.959,
-    210.989
+    210.63,
+    216.66
    ],
    [
-    212.099,
-    214.789
+    217.77,
+    220.46
    ],
    [
-    215.759,
-    217.959
+    221.429,
+    223.629
    ],
    [
-    218.959,
-    223.669
+    224.629,
+    229.339
    ]
   ],
   "return": [
    [
-    224.529,
-    226.409
+    230.199,
+    232.079
    ],
    [
-    227.449,
-    229.699
+    233.119,
+    235.369
    ],
    [
-    230.589,
-    234.749
+    236.259,
+    240.419
    ]
   ],
   "change": [
    [
-    235.609,
-    239.969
+    241.279,
+    245.639
    ],
    [
-    240.989,
-    245.909
+    246.659,
+    253.199
    ],
    [
-    246.769,
-    248.729
+    254.059,
+    256.019
    ]
   ],
   "give": [
    [
-    249.589,
-    252.939
+    256.879,
+    260.229
    ],
    [
-    253.889,
-    256.089
+    261.179,
+    263.379
    ],
    [
-    256.909,
-    259.529
+    264.199,
+    266.819
    ],
    [
-    260.489,
-    262.289
+    267.779,
+    271.069
    ]
   ],
   "shanti": [
    [
-    263.149,
-    265.349
+    271.929,
+    274.129
    ]
   ]
  }

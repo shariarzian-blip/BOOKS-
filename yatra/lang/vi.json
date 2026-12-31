@@ -1,0 +1,561 @@
+{
+ "code": "vi",
+ "name": "Tiếng Việt",
+ "ui": {
+  "by": "Một hành trình qua tri thức vô hạn của Bapuji Dashrathbhai Patel",
+  "title": "Vượt ngoài mọi giới hạn",
+  "lead": "Một cậu bé chân trần từng đặt một câu hỏi cho bầu trời. Câu trả lời đưa cậu vượt qua những vì sao, vượt qua cả đa vũ trụ.",
+  "go": "Bắt đầu hành trình",
+  "meta": "Khoảng {n} phút, có âm thanh",
+  "choose": "Chọn ngôn ngữ",
+  "you": "Bạn đang ở đây",
+  "science": "Khoa học:",
+  "prev": "Quay lại",
+  "next": "Tiếp theo",
+  "pause": "Tạm dừng",
+  "play": "Phát",
+  "sound": "Âm thanh",
+  "close": "Đóng",
+  "longer": "Ở lại thêm 4 phút",
+  "onward": "Tiếp tục"
+ },
+ "beats": {
+  "earth": [
+   "Nhìn từ xa, Trái Đất này đẹp biết bao."
+  ],
+  "child": [
+   "Nhưng dưới kia, trên nền đất bỏng rát, có một cậu bé nhỏ đứng chân trần.",
+   "Cậu đã thấy cái đói. Cậu đã thấy nỗi đau. Và cậu hỏi bầu trời:",
+   "“Thượng Đế ơi, sao Người lại tạo ra một thế giới như thế này?”"
+  ],
+  "answer": [
+   "Cậu bé ấy lớn lên, và được gọi là Bapuji Dashrathbhai Patel.",
+   "Và câu trả lời ông tìm thấy không thuộc về Trái Đất này."
+  ],
+  "chalk": [
+   "Năm 1998. Một ashram ở Ahmedabad, Ấn Độ.",
+   "Trên bảng đen, Bapuji thường vẽ những vòng tròn bằng phấn.",
+   "Ngoài một vòng là một vòng khác, và ngoài nữa, lại thêm một vòng.",
+   "Ông nói, đây không phải điều ông đã đọc, mà là điều ông đã thấy.",
+   "Nào, ta hãy cùng đi lên theo chính những vòng tròn ấy."
+  ],
+  "brahmand": [
+   "Vòng tròn thứ nhất.",
+   "Mặt Trời của chúng ta, và mọi hành tinh quay quanh nó.",
+   "Bapuji gọi đây là một Brahmand.",
+   "Đấng Sáng Tạo của nó: Shiv, đấng không hình thể."
+  ],
+  "stars": [
+   "Giờ hãy ngước nhìn lên.",
+   "Mỗi ngôi sao là một mặt trời.",
+   "Và mỗi mặt trời là một Brahmand."
+  ],
+  "maha": [
+   "Vòng tròn thứ hai.",
+   "Toàn bộ thiên hà của chúng ta: Maha Brahmand.",
+   "Ở trung tâm của nó, Bapuji viết một cái tên: Mahashiv."
+  ],
+  "param": [
+   "Vòng tròn thứ ba.",
+   "Vô số thiên hà, hợp lại với nhau: Param Maha Brahmand.",
+   "Đây là vũ trụ của chúng ta."
+  ],
+  "again": [
+   "Bapuji nói, đây không phải lần đầu tiên vũ trụ này được tạo ra.",
+   "Nó đã được tạo ra rồi tan rã nhiều lần, và lại được tạo ra."
+  ],
+  "multiverse": [
+   "Vòng tròn thứ tư.",
+   "Phía trên vũ trụ là một vũ trụ lớn hơn.",
+   "Phía trên nữa, lại một vũ trụ lớn hơn nữa.",
+   "Mười bảy tầng sáng tạo.",
+   "Tất cả hợp lại thành một đa vũ trụ."
+  ],
+  "had": [
+   "Mênh mông đến thế.",
+   "Vậy mà Bapuji nói, ngay cả chừng ấy cũng vẫn là Had: hữu hạn.",
+   "Vì ở đây, điều gì được tạo ra, một ngày kia cũng sẽ tan rã."
+  ],
+  "peedhi": [
+   "Bapuji nói, đa vũ trụ cũng không chỉ có một, mà nhiều vô tận.",
+   "Phía trên chúng là những thế hệ đấng sáng tạo, bậc nối bậc.",
+   "Bậc thứ nhất.",
+   "Bậc thứ hai.",
+   "Bậc thứ ba.",
+   "Vòng ngoài vòng, cho đến bậc thứ hai mươi mốt.",
+   "Còn xa hơn thế nữa?"
+  ],
+  "behad": [
+   "Behad."
+  ],
+  "light": [
+   "Không có bất kỳ giới hạn nào.",
+   "Bapuji nói, nơi ấy không có sinh, cũng không có tử.",
+   "Chỉ có Param Prakash, ánh sáng tối cao: thuần khiết, trắng, tĩnh lặng.",
+   "Cội nguồn của mọi sáng tạo.",
+   "Trong ánh sáng này là Người Cha Tối Cao của tất cả: Đấng Toàn Năng."
+  ],
+  "you": [
+   "Còn bạn?",
+   "Bạn không phải là thân xác này.",
+   "Bạn là một linh hồn.",
+   "Một điểm ánh sáng trắng thuần khiết."
+  ],
+  "rest": [
+   "Hãy nhẹ nhàng khép mắt lại.",
+   "Trong một phút, chỉ cần an trú trong ánh sáng này."
+  ],
+  "still": [
+   "Tôi không phải là thân xác này.",
+   "Tôi là một linh hồn.",
+   "Giữa hai lông mày, một điểm ánh sáng trắng thuần khiết.",
+   "Trong ánh sáng thuần khiết của Paramdham, nhớ về Người Cha Tối Cao.",
+   "Không mong cầu. Hoàn toàn tĩnh lặng.",
+   "Behad ki Paramshanti.",
+   "Behad ki Param Maha Shanti, gửi đến mọi linh hồn."
+  ],
+  "return": [
+   "Hãy nhẹ nhàng mở mắt.",
+   "Nhìn xuống. Vẫn là Trái Đất ấy.",
+   "Nhưng giờ đây, trên đó có thêm một ánh sáng: ánh sáng của bạn."
+  ],
+  "change": [
+   "Bapuji nói: không phải hủy diệt, mà là chuyển hóa.",
+   "Khi hàng trăm nghìn linh hồn cùng chung một chí nguyện Paramshanti,",
+   "cả thế giới có thể đổi thay."
+  ],
+  "give": [
+   "Thuở ấy, một cậu bé chân trần đã đặt một câu hỏi cho bầu trời.",
+   "Câu trả lời cậu tìm thấy là một lời chúc lành:",
+   "cho mỗi bàn chân vẫn còn găm một chiếc gai.",
+   "Hãy trao lời chúc lành này cho một người."
+  ],
+  "shanti": [
+   "Behad ki Paramshanti."
+  ]
+ },
+ "terms": {
+  "1": {
+   "t": "Brahmand",
+   "g": "Một mặt trời, các hành tinh của nó và những cõi vi tế của chúng"
+  },
+  "2": {
+   "t": "Maha Brahmand",
+   "g": "Hàng tỷ Brahmand: trọn một thiên hà"
+  },
+  "3": {
+   "t": "Param Maha Brahmand",
+   "g": "Vô số thiên hà: vũ trụ của chúng ta"
+  },
+  "4": {
+   "t": "Đa vũ trụ",
+   "g": "Vũ trụ trên vũ trụ, mười bảy tầng"
+  }
+ },
+ "names": {
+  "shiv": "Shiv",
+  "mahashiv": "Mahashiv",
+  "had": "Had"
+ },
+ "behad": {
+  "t": "Behad",
+  "g": "Vô biên. Vô hạn."
+ },
+ "sci": {
+  "brahmand": "Đã tìm thấy hơn 6.000 hành tinh quanh các ngôi sao khác. Đến nay vẫn chưa xác nhận được sự sống trên những hành tinh ấy.",
+  "maha": "Dải Ngân Hà có khoảng 100 đến 400 tỷ ngôi sao. Hình ảnh đầu tiên về lỗ đen ở trung tâm được công bố năm 2022.",
+  "param": "Phần vũ trụ có thể quan sát được có đường kính khoảng 93 tỷ năm ánh sáng.",
+  "again": "Đã có những mô hình về một vũ trụ hình thành lặp đi lặp lại, nhưng chưa mô hình nào được chứng minh.",
+  "multiverse": "Đa vũ trụ là một giả thuyết. Đến nay vẫn chưa có bằng chứng."
+ },
+ "end": {
+  "shanti": "Paramshanti",
+  "shantiG": "Bình an tối thượng",
+  "give": "Hãy trao ánh sáng này cho một người.",
+  "whatsapp": "Gửi qua WhatsApp",
+  "copy": "Sao chép liên kết",
+  "copied": "Đã sao chép liên kết",
+  "share": "Một hành trình từ Trái Đất đến Behad, cõi vô hạn, theo lời mô tả của Bapuji Dashrathbhai Patel. Hãy dành vài phút cho hành trình này.",
+  "read": "Đọc tiếp",
+  "bookNote": "Sách của Bapuji Dashrathbhai Patel, miễn phí",
+  "openBook": "Mở sách",
+  "go": "Chặng đường tiếp theo",
+  "site": "Toàn bộ sách và lời dạy miễn phí",
+  "siteNote": "paramshantiblogs.org, bằng tiếng Việt",
+  "night": "Thiền trực tiếp buổi tối cùng Shri Anant Patel",
+  "morning": "Thiền trực tiếp buổi sáng cùng Smt Sakshi Patel",
+  "localTime": "Trên YouTube, lúc {t} theo giờ của bạn",
+  "course": "Khóa học 10 ngày miễn phí",
+  "courseNote": "Behad Ka Param Gyan, từ ngày đầu tiên",
+  "map": "Bản đồ toàn cảnh, theo lời mô tả của Bapuji",
+  "levels": [
+   [
+    "Brahmand",
+    "Một mặt trời, các hành tinh của nó và những cõi vi tế của chúng",
+    "Đấng Sáng Tạo: Shiv"
+   ],
+   [
+    "Maha Brahmand",
+    "Trọn một thiên hà",
+    "Đấng Sáng Tạo: Mahashiv"
+   ],
+   [
+    "Param Maha Brahmand",
+    "Trọn một vũ trụ",
+    "Đấng Sáng Tạo: Param Mahashiv"
+   ],
+   [
+    "Đa vũ trụ",
+    "Mười bảy tầng sáng tạo, từ G1 đến G17",
+    "Đấng Sáng Tạo: chủ nhân của bậc thứ nhất"
+   ],
+   [
+    "Các thế hệ",
+    "Phía trên vô số đa vũ trụ là các thế hệ đấng sáng tạo",
+    "Mỗi bậc có chủ nhân của riêng mình"
+   ],
+   [
+    "Behad",
+    "Vô biên, vô hạn, ánh sáng tối cao",
+    "Người Cha Tối Cao của tất cả: Đấng Toàn Năng"
+   ]
+  ],
+  "who": "Bapuji là ai?",
+  "photo": "Bapuji Dashrathbhai Patel",
+  "who1": "Bapuji Dashrathbhai Patel là một bậc thầy tâm linh đến từ bang Gujarat, Ấn Độ. Ông sinh ngày 13 tháng 12 năm 1956 tại làng Akhaj, quận Mehsana. Ông từng là luật sư chuyên về thuế thu nhập ở Ahmedabad, trước khi dành trọn đời mình cho thiền định và cho Behad Ka Param Gyan, tri thức tối cao về cái vô hạn.",
+  "who2": "Năm 1997, ông sáng lập Vishwa Parivartak Iswariya Vidhyalay tại Chenpur, Ahmedabad. Ngày nay, Shri Anant Patel và Smt Sakshi Patel tiếp nối công việc của ông. Tri thức này miễn phí cho mọi linh hồn.",
+  "source": "Những gì hành trình này kể về sự sáng tạo là lời Bapuji Dashrathbhai Patel thuật lại từ chính trải nghiệm của ông. Mọi nét phấn đều thuộc về lời kể ấy. Trang này không trình bày điều đó như khoa học đã được chứng minh; những gì khoa học đo được thì ghi riêng, bằng chữ nhỏ.",
+  "science": "Trái Đất, mây và ánh đèn ban đêm là hình ảnh thật của NASA. Các hành tinh được đặt gần đúng theo hướng của chúng hôm nay; khoảng cách và kích thước đã được thay đổi để có thể nhìn thấy. Mặt Trời, các hành tinh khác, các ngôi sao, thiên hà, vũ trụ và đa vũ trụ là hình vẽ bằng máy tính. Những đốm sáng trắng trong cảnh cuối diễn tả một ý niệm, không phải số người.",
+  "full": "Đọc toàn văn",
+  "again": "Xem lại hành trình",
+  "bookEn": "Bản tiếng Anh"
+ },
+ "voice": {
+  "earth": [
+   [
+    0.35,
+    3.71
+   ]
+  ],
+  "child": [
+   [
+    4.57,
+    10.67
+   ],
+   [
+    11.78,
+    16.84
+   ],
+   [
+    17.95,
+    21.42
+   ]
+  ],
+  "answer": [
+   [
+    22.28,
+    26.97
+   ],
+   [
+    28.08,
+    31.31
+   ]
+  ],
+  "chalk": [
+   [
+    32.17,
+    36.68
+   ],
+   [
+    37.79,
+    41.51
+   ],
+   [
+    42.54,
+    48.13
+   ],
+   [
+    49.02,
+    52.85
+   ],
+   [
+    53.96,
+    57.4
+   ]
+  ],
+  "brahmand": [
+   [
+    58.26,
+    59.28
+   ],
+   [
+    60.39,
+    63.64
+   ],
+   [
+    64.71,
+    67.06
+   ],
+   [
+    68.17,
+    71.53
+   ]
+  ],
+  "stars": [
+   [
+    72.39,
+    73.89
+   ],
+   [
+    74.82,
+    76.53
+   ],
+   [
+    77.22,
+    79.47
+   ]
+  ],
+  "maha": [
+   [
+    80.33,
+    81.42
+   ],
+   [
+    82.43,
+    85.95
+   ],
+   [
+    87.06,
+    91.18
+   ]
+  ],
+  "param": [
+   [
+    92.04,
+    93.03
+   ],
+   [
+    93.99,
+    98.6
+   ],
+   [
+    99.71,
+    101.75
+   ]
+  ],
+  "again": [
+   [
+    102.61,
+    107.46
+   ],
+   [
+    108.57,
+    113.59
+   ]
+  ],
+  "multiverse": [
+   [
+    114.45,
+    115.74
+   ],
+   [
+    116.85,
+    119.57
+   ],
+   [
+    120.63,
+    124.11
+   ],
+   [
+    125.02,
+    126.66
+   ],
+   [
+    127.64,
+    130.01
+   ]
+  ],
+  "had": [
+   [
+    130.87,
+    132.2
+   ],
+   [
+    133.31,
+    139.32
+   ],
+   [
+    140.43,
+    145.56
+   ]
+  ],
+  "peedhi": [
+   [
+    146.42,
+    151.57
+   ],
+   [
+    152.68,
+    156.93
+   ],
+   [
+    158.04,
+    158.62
+   ],
+   [
+    159.73,
+    160.45
+   ],
+   [
+    161.56,
+    162.31
+   ],
+   [
+    163.35,
+    166.76
+   ],
+   [
+    167.87,
+    169.19
+   ]
+  ],
+  "behad": [
+   [
+    170.05,
+    170.56
+   ]
+  ],
+  "light": [
+   [
+    171.42,
+    173.2
+   ],
+   [
+    174.31,
+    178.91
+   ],
+   [
+    180.02,
+    186.81
+   ],
+   [
+    187.92,
+    189.67
+   ],
+   [
+    190.78,
+    195.91
+   ]
+  ],
+  "you": [
+   [
+    196.77,
+    197.55
+   ],
+   [
+    198.09,
+    200.04
+   ],
+   [
+    201.14,
+    202.57
+   ],
+   [
+    203.68,
+    206.13
+   ]
+  ],
+  "rest": [
+   [
+    206.99,
+    208.98
+   ],
+   [
+    210.08,
+    214.08
+   ]
+  ],
+  "still": [
+   [
+    214.94,
+    217.06
+   ],
+   [
+    217.96,
+    219.48
+   ],
+   [
+    220.56,
+    224.85
+   ],
+   [
+    225.96,
+    231.24
+   ],
+   [
+    232.31,
+    235.46
+   ],
+   [
+    236.56,
+    238.67
+   ],
+   [
+    239.78,
+    244.84
+   ]
+  ],
+  "return": [
+   [
+    245.7,
+    247.3
+   ],
+   [
+    248.3,
+    251.54
+   ],
+   [
+    252.57,
+    258.42
+   ]
+  ],
+  "change": [
+   [
+    259.28,
+    264.29
+   ],
+   [
+    265.18,
+    269.88
+   ],
+   [
+    270.88,
+    272.76
+   ]
+  ],
+  "give": [
+   [
+    273.62,
+    278.61
+   ],
+   [
+    279.66,
+    282.71
+   ],
+   [
+    283.76,
+    287.05
+   ],
+   [
+    288.06,
+    290.91
+   ]
+  ],
+  "shanti": [
+   [
+    291.77,
+    294.15
+   ]
+  ]
+ }
+}

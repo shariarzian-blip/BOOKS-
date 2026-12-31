@@ -1,0 +1,561 @@
+{
+ "code": "id",
+ "name": "Bahasa Indonesia",
+ "ui": {
+  "by": "Perjalanan menyusuri Pengetahuan Tanpa Batas dari Bapuji Dashrathbhai Patel",
+  "title": "Melampaui Segala Batas",
+  "lead": "Seorang bocah tanpa alas kaki pernah bertanya kepada langit. Jawaban itu membawanya melampaui bintang-bintang, bahkan melampaui Multisemesta.",
+  "go": "Mulai perjalanan",
+  "meta": "Sekitar {n} menit, dengan suara",
+  "choose": "Pilih bahasa Anda",
+  "you": "Anda di sini",
+  "science": "Sains:",
+  "prev": "Kembali",
+  "next": "Lanjut",
+  "pause": "Jeda",
+  "play": "Putar",
+  "sound": "Suara",
+  "close": "Tutup",
+  "longer": "Tetap di sini 4 menit lagi",
+  "onward": "Lanjutkan"
+ },
+ "beats": {
+  "earth": [
+   "Dari kejauhan, betapa indahnya Bumi ini."
+  ],
+  "child": [
+   "Namun di bawah sana, di tanah yang membara, seorang bocah kecil berdiri tanpa alas kaki.",
+   "Ia melihat kelaparan. Ia melihat penderitaan. Lalu ia bertanya kepada langit:",
+   "“Tuhan, mengapa Engkau menciptakan dunia seperti ini?”"
+  ],
+  "answer": [
+   "Bocah itu tumbuh dewasa, dan dikenal sebagai Bapuji Dashrathbhai Patel.",
+   "Dan jawaban yang beliau temukan bukan berasal dari Bumi ini."
+  ],
+  "chalk": [
+   "Tahun 1998. Sebuah ashram di Ahmedabad, India.",
+   "Di papan tulis, Bapuji menggambar lingkaran dengan kapur.",
+   "Satu melingkari yang lain, dan satu lagi melingkari keduanya.",
+   "Kata beliau, ini bukan hasil membaca. Beliau melihatnya.",
+   "Mari kita naik bersama lingkaran-lingkaran itu."
+  ],
+  "brahmand": [
+   "Lingkaran pertama.",
+   "Matahari kita, dan setiap planet yang mengitarinya.",
+   "Bapuji menyebutnya satu Brahmand.",
+   "Penciptanya: Shiv yang tanpa wujud."
+  ],
+  "stars": [
+   "Sekarang, pandanglah ke atas.",
+   "Setiap bintang adalah matahari.",
+   "Dan setiap matahari, satu Brahmand."
+  ],
+  "maha": [
+   "Lingkaran kedua.",
+   "Seluruh galaksi kita: Maha Brahmand.",
+   "Di pusatnya, Bapuji menuliskan sebuah nama: Maha Shiv."
+  ],
+  "param": [
+   "Lingkaran ketiga.",
+   "Galaksi yang tak terhitung jumlahnya, bersama-sama: Param Maha Brahmand.",
+   "Inilah alam semesta kita."
+  ],
+  "again": [
+   "Bapuji berkata, ini bukan pertama kalinya alam semesta tercipta.",
+   "Sudah berkali-kali ia tercipta dan lenyap, lalu tercipta kembali."
+  ],
+  "multiverse": [
+   "Lingkaran keempat.",
+   "Di atas alam semesta, ada alam semesta yang lebih agung.",
+   "Di atasnya, ada yang lebih agung lagi.",
+   "Tujuh belas lapisan ciptaan.",
+   "Semuanya bersama-sama membentuk satu Multisemesta."
+  ],
+  "had": [
+   "Begitu luas.",
+   "Namun Bapuji berkata, ini pun masih Had: yang terbatas.",
+   "Sebab di sini, apa pun yang tercipta, suatu hari akan lenyap."
+  ],
+  "peedhi": [
+   "Dan Bapuji berkata, Multisemesta pun tidak hanya satu. Jumlahnya tak terhingga.",
+   "Di atas semua itu, menjulang generasi demi generasi pencipta.",
+   "Yang pertama.",
+   "Yang kedua.",
+   "Yang ketiga.",
+   "Lingkaran di luar lingkaran, hingga generasi kedua puluh satu.",
+   "Dan di luar semua itu?"
+  ],
+  "behad": [
+   "Behad."
+  ],
+  "light": [
+   "Yang tak memiliki batas.",
+   "Bapuji berkata, di sana tiada kelahiran, tiada kematian.",
+   "Hanya Param Prakash, cahaya tertinggi: murni, putih, hening.",
+   "Sumber seluruh ciptaan.",
+   "Dalam cahaya ini bersemayam Bapa Tertinggi kita semua: Otoritas Yang Mahakuasa."
+  ],
+  "you": [
+   "Dan Anda?",
+   "Anda bukan tubuh ini.",
+   "Anda adalah jiwa.",
+   "Satu titik cahaya putih murni."
+  ],
+  "rest": [
+   "Pejamkan mata Anda dengan lembut.",
+   "Selama satu menit, cukuplah beristirahat dalam cahaya ini."
+  ],
+  "still": [
+   "Aku bukan tubuh ini.",
+   "Aku adalah jiwa.",
+   "Satu titik cahaya putih murni di antara kedua alisku.",
+   "Dalam cahaya murni Paramdham, aku mengingat Bapa Tertinggi.",
+   "Tanpa keinginan. Hening sepenuhnya.",
+   "Behad ki Paramshanti.",
+   "Behad ki Param Maha Shanti, untuk semua jiwa."
+  ],
+  "return": [
+   "Perlahan, bukalah mata Anda.",
+   "Pandanglah ke bawah. Bumi yang sama.",
+   "Namun kini ada satu cahaya lagi di sana: cahaya Anda."
+  ],
+  "change": [
+   "Bapuji berkata: bukan kehancuran, melainkan perubahan.",
+   "Ketika ratusan ribu jiwa bersama-sama teguh dalam tekad Paramshanti,",
+   "seluruh dunia dapat berubah."
+  ],
+  "give": [
+   "Seorang bocah tanpa alas kaki pernah bertanya kepada langit.",
+   "Jawaban yang ia temukan adalah sebuah doa kebaikan:",
+   "untuk setiap kaki yang masih tertusuk duri.",
+   "Teruskanlah doa ini kepada satu orang."
+  ],
+  "shanti": [
+   "Behad ki Paramshanti."
+  ]
+ },
+ "terms": {
+  "1": {
+   "t": "Brahmand",
+   "g": "Satu matahari, planet-planetnya, dan alam-alam halusnya"
+  },
+  "2": {
+   "t": "Maha Brahmand",
+   "g": "Miliaran Brahmand: satu galaksi utuh"
+  },
+  "3": {
+   "t": "Param Maha Brahmand",
+   "g": "Galaksi yang tak terhitung: alam semesta kita"
+  },
+  "4": {
+   "t": "Multisemesta",
+   "g": "Semesta di atas semesta, dalam tujuh belas lapisan"
+  }
+ },
+ "names": {
+  "shiv": "Shiv",
+  "mahashiv": "Maha Shiv",
+  "had": "Had"
+ },
+ "behad": {
+  "t": "Behad",
+  "g": "Tanpa batas. Tak terhingga."
+ },
+ "sci": {
+  "brahmand": "Lebih dari 6.000 planet telah ditemukan di sekitar bintang lain. Sejauh ini, adanya kehidupan di sana belum terkonfirmasi.",
+  "maha": "Bimasakti memiliki sekitar 100 hingga 400 miliar bintang. Citra pertama lubang hitam di pusatnya dirilis pada tahun 2022.",
+  "param": "Bagian alam semesta yang dapat diamati terbentang sekitar 93 miliar tahun cahaya.",
+  "again": "Model alam semesta yang terbentuk berulang kali pernah diajukan; belum ada yang terbukti.",
+  "multiverse": "Multisemesta adalah sebuah hipotesis. Hingga kini belum ada buktinya."
+ },
+ "end": {
+  "shanti": "Paramshanti",
+  "shantiG": "Kedamaian tertinggi",
+  "give": "Berikan cahaya ini kepada satu orang.",
+  "whatsapp": "Kirim lewat WhatsApp",
+  "copy": "Salin tautan",
+  "copied": "Tautan disalin",
+  "share": "Perjalanan dari Bumi menuju Behad, yang tanpa batas, seperti dituturkan Bapuji Dashrathbhai Patel. Luangkan beberapa menit untuk menyaksikannya.",
+  "read": "Lanjutkan membaca",
+  "bookNote": "Buku Bapuji Dashrathbhai Patel, gratis",
+  "openBook": "Buka buku",
+  "go": "Langkah selanjutnya",
+  "site": "Semua buku dan ajaran gratis",
+  "siteNote": "paramshantiblogs.org, dalam bahasa Indonesia",
+  "night": "Meditasi langsung malam hari bersama Shri Anant Patel",
+  "morning": "Meditasi langsung pagi hari bersama Smt Sakshi Patel",
+  "localTime": "Di YouTube, pukul {t} waktu Anda",
+  "course": "Kursus gratis 10 hari",
+  "courseNote": "Behad Ka Param Gyan, mulai dari hari pertama",
+  "map": "Peta lengkap, seperti dituturkan Bapuji",
+  "levels": [
+   [
+    "Brahmand",
+    "Satu matahari, planet-planetnya, dan alam-alam halusnya",
+    "Pencipta: Shiv"
+   ],
+   [
+    "Maha Brahmand",
+    "Satu galaksi utuh",
+    "Pencipta: Maha Shiv"
+   ],
+   [
+    "Param Maha Brahmand",
+    "Satu alam semesta utuh",
+    "Pencipta: Param Maha Shiv"
+   ],
+   [
+    "Multisemesta",
+    "Tujuh belas lapisan ciptaan, dari G1 hingga G17",
+    "Pencipta: penguasa generasi pertama"
+   ],
+   [
+    "Generasi-generasi",
+    "Di atas Multisemesta yang tak terhingga, generasi demi generasi pencipta",
+    "Setiap generasi memiliki penguasanya sendiri"
+   ],
+   [
+    "Behad",
+    "Tanpa batas, tak terhingga, cahaya tertinggi",
+    "Bapa Tertinggi kita semua: Otoritas Yang Mahakuasa"
+   ]
+  ],
+  "who": "Siapakah Bapuji?",
+  "photo": "Bapuji Dashrathbhai Patel",
+  "who1": "Bapuji Dashrathbhai Patel adalah guru spiritual dari Gujarat, India. Beliau lahir pada 13 Desember 1956 di desa Akhaj, distrik Mehsana. Beliau adalah pengacara pajak penghasilan di Ahmedabad sebelum mengabdikan hidupnya untuk meditasi dan Behad Ka Param Gyan, pengetahuan tertinggi tentang yang tanpa batas.",
+  "who2": "Pada tahun 1997 beliau mendirikan Vishwa Parivartak Iswariya Vidhyalay di Chenpur, Ahmedabad. Kini karya beliau diteruskan oleh Shri Anant Patel dan Smt Sakshi Patel. Pengetahuan ini gratis untuk setiap jiwa.",
+  "source": "Gambaran penciptaan dalam perjalanan ini adalah penuturan Bapuji Dashrathbhai Patel sendiri tentang apa yang beliau alami. Setiap garis kapur merupakan bagian dari penuturan itu. Halaman ini tidak menyajikannya sebagai sains yang telah terbukti; hasil pengukuran sains disampaikan terpisah, dengan huruf kecil.",
+  "science": "Bumi, awan, dan lampu-lampu malamnya adalah citra asli NASA. Letak planet-planet kurang lebih sesuai dengan arahnya hari ini; jarak dan ukurannya diubah agar dapat terlihat. Matahari, planet-planet lain, bintang-bintang, galaksi, alam semesta, dan Multisemesta adalah gambar buatan komputer. Cahaya-cahaya putih di adegan terakhir mengungkapkan sebuah gagasan, bukan hitungan jumlah orang.",
+  "full": "Baca teks lengkap",
+  "again": "Saksikan perjalanan ini lagi",
+  "bookEn": "Dalam bahasa Inggris"
+ },
+ "voice": {
+  "earth": [
+   [
+    0.35,
+    4.53
+   ]
+  ],
+  "child": [
+   [
+    5.39,
+    13.34
+   ],
+   [
+    14.45,
+    21.45
+   ],
+   [
+    22.56,
+    26.55
+   ]
+  ],
+  "answer": [
+   [
+    27.41,
+    33.58
+   ],
+   [
+    34.65,
+    38.73
+   ]
+  ],
+  "chalk": [
+   [
+    39.59,
+    44.31
+   ],
+   [
+    45.22,
+    48.98
+   ],
+   [
+    49.71,
+    54.01
+   ],
+   [
+    55.0,
+    59.57
+   ],
+   [
+    60.68,
+    63.21
+   ]
+  ],
+  "brahmand": [
+   [
+    64.07,
+    65.28
+   ],
+   [
+    66.12,
+    69.45
+   ],
+   [
+    70.32,
+    72.92
+   ],
+   [
+    73.79,
+    76.71
+   ]
+  ],
+  "stars": [
+   [
+    77.57,
+    79.71
+   ],
+   [
+    80.19,
+    82.37
+   ],
+   [
+    82.96,
+    85.78
+   ]
+  ],
+  "maha": [
+   [
+    86.64,
+    87.71
+   ],
+   [
+    88.42,
+    91.83
+   ],
+   [
+    92.73,
+    97.16
+   ]
+  ],
+  "param": [
+   [
+    98.02,
+    99.0
+   ],
+   [
+    99.72,
+    105.2
+   ],
+   [
+    106.06,
+    108.14
+   ]
+  ],
+  "again": [
+   [
+    109.0,
+    114.18
+   ],
+   [
+    115.29,
+    120.08
+   ]
+  ],
+  "multiverse": [
+   [
+    120.94,
+    121.91
+   ],
+   [
+    123.02,
+    126.98
+   ],
+   [
+    128.08,
+    130.76
+   ],
+   [
+    131.87,
+    133.51
+   ],
+   [
+    134.38,
+    137.76
+   ]
+  ],
+  "had": [
+   [
+    138.62,
+    139.7
+   ],
+   [
+    140.81,
+    145.44
+   ],
+   [
+    146.4,
+    150.85
+   ]
+  ],
+  "peedhi": [
+   [
+    151.71,
+    158.84
+   ],
+   [
+    159.95,
+    164.1
+   ],
+   [
+    165.04,
+    165.79
+   ],
+   [
+    166.57,
+    167.38
+   ],
+   [
+    168.09,
+    168.88
+   ],
+   [
+    169.73,
+    173.84
+   ],
+   [
+    174.95,
+    176.09
+   ]
+  ],
+  "behad": [
+   [
+    176.95,
+    177.4
+   ]
+  ],
+  "light": [
+   [
+    178.26,
+    179.87
+   ],
+   [
+    180.7,
+    185.66
+   ],
+   [
+    186.599,
+    193.709
+   ],
+   [
+    194.819,
+    196.539
+   ],
+   [
+    197.649,
+    204.509
+   ]
+  ],
+  "you": [
+   [
+    205.369,
+    206.239
+   ],
+   [
+    207.019,
+    208.539
+   ],
+   [
+    209.409,
+    211.179
+   ],
+   [
+    212.039,
+    214.669
+   ]
+  ],
+  "rest": [
+   [
+    215.529,
+    217.189
+   ],
+   [
+    218.269,
+    222.889
+   ]
+  ],
+  "still": [
+   [
+    223.749,
+    225.569
+   ],
+   [
+    226.559,
+    228.159
+   ],
+   [
+    228.919,
+    233.329
+   ],
+   [
+    234.439,
+    239.249
+   ],
+   [
+    240.249,
+    243.769
+   ],
+   [
+    244.879,
+    246.419
+   ],
+   [
+    247.529,
+    251.979
+   ]
+  ],
+  "return": [
+   [
+    252.839,
+    255.239
+   ],
+   [
+    256.349,
+    259.619
+   ],
+   [
+    260.609,
+    265.069
+   ]
+  ],
+  "change": [
+   [
+    265.929,
+    270.709
+   ],
+   [
+    271.729,
+    276.579
+   ],
+   [
+    277.279,
+    279.619
+   ]
+  ],
+  "give": [
+   [
+    280.479,
+    284.079
+   ],
+   [
+    285.179,
+    288.869
+   ],
+   [
+    289.759,
+    292.819
+   ],
+   [
+    293.929,
+    296.109
+   ]
+  ],
+  "shanti": [
+   [
+    296.969,
+    298.519
+   ]
+  ]
+ }
+}

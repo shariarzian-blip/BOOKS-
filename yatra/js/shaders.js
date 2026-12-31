@@ -89,11 +89,10 @@ vec3 tex(sampler2D s,vec2 uv,vec2 dx,vec2 dy){ return textureGrad(s,uv,dx,dy).rg
 void main(){
   vec2 q=(vP-uC)/uRad; float d=length(q), px=1.5/uRad; vec4 c=vec4(0.);
   float sd=dot(normalize(vec3(q,.0001)),uSun);
-  if(d>1.){ // वायुमंडल की पतली नीली किनार
-    float h=(d-1.); float lit=mix(.16,1.,smoothstep(-.45,.55,dot(normalize(vec3(q/d,.12)),uSun)))*(1.-.55*uNight);
-    float a=exp(-h/.0085)*.85+exp(-h/.032)*.26+exp(-h/.10)*.055;
-    c=vec4(mix(vec3(.30,.55,1.),vec3(.72,.86,1.),exp(-h/.006))*a*lit,0.);
-  } else {
+  // वायुमंडल की पतली नीली किनार; धरती का किनारा इसी के ऊपर बैठता है, ताकि बीच में काली रेखा न दिखे
+  float h=max(d-1.,0.), lit=mix(.16,1.,smoothstep(-.45,.55,dot(normalize(vec3(q/max(d,.001),.12)),uSun)))*(1.-.55*uNight);
+  vec3 air=mix(vec3(.30,.55,1.),vec3(.72,.86,1.),exp(-h/.006))*(exp(-h/.0085)*.85+exp(-h/.032)*.26+exp(-h/.10)*.055)*lit; c=vec4(air,0.);
+  if(d<1.){
     float z=sqrt(1.-d*d); vec3 n=vec3(q,z), g=uM*n; float lat=asin(clamp(g.y,-1.,1.)), lon=atan(g.x,g.z);
     vec2 uv=vec2(lon/6.2831853+.5,.5-lat/3.1415927); vec2 dx=dFdx(uv),dy=dFdy(uv); dx.x-=floor(dx.x+.5); dy.x-=floor(dy.x+.5);
     vec3 land=tex(uDay,uv,dx,dy); float li=tex(uLights,uv,dx,dy).r;
@@ -108,11 +107,10 @@ void main(){
     col+=lamp*(1.-day)*mix(1.,1.25,uNight); col+=(vec3(.012,.020,.044)+vec3(.05,.075,.13)*land*(1.-water*.6)+vec3(.05,.06,.08)*cl*.5)*(1.-day)*mix(.6,1.9,uNight)*(.35+.65*z);
     if(uWaveAmp>0.){ float a=acos(clamp(dot(g,uYou),-1.,1.)); // आपकी जगह से फैलती परमशांति की लहरें: शुद्ध सफ़ेद
       float w=0.; for(int i=0;i<4;i++){ float r=uWave-float(i)*.62; if(r>0.) w+=exp(-pow((a-r)/.045,2.))*exp(-r*.55); }
-      col+=vec3(.92,.96,1.)*w*uWaveAmp*(.38+.9*li); col+=vec3(.80,.88,1.)*exp(-a*a*26.)*uWaveAmp*.40;
+      col+=vec3(1.)*w*uWaveAmp*(.38+.9*li); col+=vec3(1.)*exp(-a*a*26.)*uWaveAmp*.38;
       float woke=smoothstep(uWave+.05,uWave-.35,a)*uLift; col+=lamp*woke*.7+vec3(.025,.045,.085)*woke*(1.-water*.7); }
     float rim=pow(1.-z,3.2); col+=mix(vec3(.12,.24,.52),vec3(.34,.58,1.),day)*rim*(.16+.30*uNight+1.0*smoothstep(-.3,.5,l)*(1.-uNight*.8));
-    c=vec4(col*uReady+vec3(.010,.022,.050)*(1.-uReady)*(.3+max(l,0.)),1.)*smoothstep(1.,1.-px*1.2,d);
-    c.a=smoothstep(1.,1.-px*1.2,d);
+    c=vec4(col*uReady+vec3(.010,.022,.050)*(1.-uReady)*(.3+max(l,0.)),1.); c=mix(vec4(air,0.),c,smoothstep(1.,1.-px*1.6,d));
   }
   o=c*uAlpha;
 }`;
@@ -185,7 +183,7 @@ void main(){ vec2 q=gl_PointCoord*2.-1.; q.y=-q.y; float d=length(q), aa=2./max(
 
 // ---------- पीढ़ियाँ: मल्टीवर्स एक काला बिंदु, उसके बाहर हर पीढ़ी पिछली से उजली, जब तक सब सफ़ेद न हो जाए। फिर बेहद। फिर एक बिंदु। ----------
 export const VEIL_FS = `${HEAD}
-in vec2 vP; out vec4 o; uniform vec2 uRes,uCp; uniform float uRp,uA,uRm,uShow,uRings,uWhite,uIris,uIrisOn,uDot,uPulse,uT,uDpr,uHalo,uGapA; uniform vec4 uGap; ${NOISE}${CHALK}
+in vec2 vP; out vec4 o; uniform vec2 uRes,uCp; uniform float uRp,uA,uRm,uShow,uRings,uWhite,uIris,uIrisOn,uDot,uPulse,uT,uDpr,uHalo,uGapA,uGapLum; uniform vec4 uGap; ${NOISE}${CHALK}
 void main(){
   vec2 q=vP-uCp; float r=length(q)/uRp, th=atan(q.y,q.x); vec3 col=vec3(0.); float a=0.;
   if(uRings>0.){
@@ -193,9 +191,9 @@ void main(){
     float ppl=max(r*uRp/uA,1e-3), wpx=2.9*uDpr; float k=floor(max(n,0.));
     float light=pow(clamp((k+1.)/21.,0.,1.),1.5), seen=smoothstep(k+.05,k+.95,uShow)*step(0.,n); light*=seen;
     float kk=floor(n+.5), e=(n-kk)*ppl/(wpx*.5); float on=smoothstep(kk-1.,kk-.35,uShow)*step(.5,kk);
-    vec2 gp=abs(vP-uGap.xy)-uGap.zw; float clr=mix(1.,smoothstep(0.,26.*uDpr,length(max(gp,0.))+min(max(gp.x,gp.y),0.)),uGapA); float line=abs(e)<1.?chalk(th*r*uRp/uDpr*.9+kk*37.,e,fract(kk*.37))*on*clr:0.; float cov=clamp(wpx/ppl,0.,1.); line*=1.-smoothstep(.5,1.,cov);
+    vec2 gp=abs(vP-uGap.xy)-uGap.zw; float gd=length(max(gp,0.))+min(max(gp.x,gp.y),0.), clr=mix(1.,smoothstep(0.,26.*uDpr,gd),uGapA), pad=mix(1.,smoothstep(-6.*uDpr,64.*uDpr,gd),uGapA); float line=abs(e)<1.?chalk(th*r*uRp/uDpr*.9+kk*37.,e,fract(kk*.37))*on*clr:0.; float cov=clamp(wpx/ppl,0.,1.); line*=1.-smoothstep(.5,1.,cov);
     float dusty=vnoise(q/uDpr*.8)*.5+vnoise(q/uDpr*.21)*.5; float body=light*mix(.72+.42*dusty,1.,smoothstep(.55,.95,light));
-    float v=body+line*(1.-light)*.95-line*.085*smoothstep(.55,1.,light); v=clamp(v,0.,1.); col=vec3(v)*uRings; a=v*uRings; }
+    float v=body+line*(1.-light)*.95-line*.085*smoothstep(.55,1.,light); v=mix(uGapLum,clamp(v,0.,1.),pad); col=vec3(v)*uRings; a=v*uRings; }
   vec3 par=vec3(1.); // परम प्रकाश: बिल्कुल शुद्ध सफ़ेद
   if(uWhite>0.){ col=mix(col,par,uWhite); a=mix(a,1.,uWhite); }
   if(uIrisOn>0.){ // अनंत प्रकाश सिमटकर एक बिंदु

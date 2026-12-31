@@ -1,0 +1,561 @@
+{
+ "code": "de",
+ "name": "Deutsch",
+ "ui": {
+  "by": "Eine Reise durch das Wissen von Bapuji Dashrathbhai Patel",
+  "title": "Jenseits aller Grenzen",
+  "lead": "Ein barfüßiger Junge stellte dem Himmel einst eine Frage. Die Antwort trug ihn hinaus über die Sterne, hinaus über das Multiversum.",
+  "go": "Die Reise beginnen",
+  "meta": "Etwa {n} Minuten, mit Ton",
+  "choose": "Wähle deine Sprache",
+  "you": "Du bist hier",
+  "science": "Wissenschaft:",
+  "prev": "Zurück",
+  "next": "Weiter",
+  "pause": "Pause",
+  "play": "Abspielen",
+  "sound": "Ton",
+  "close": "Schließen",
+  "longer": "Noch 4 Minuten bleiben",
+  "onward": "Weiter"
+ },
+ "beats": {
+  "earth": [
+   "Wie schön diese Erde ist, von fern gesehen."
+  ],
+  "child": [
+   "Doch dort unten, auf glühend heißem Boden, stand ein kleiner Junge, barfuß.",
+   "Er hatte den Hunger gesehen. Er hatte den Schmerz gesehen. Und er fragte den Himmel:",
+   "„Gott, warum hast Du so eine Welt gemacht?“"
+  ],
+  "answer": [
+   "Der Junge wuchs heran, und man nannte ihn Bapuji Dashrathbhai Patel.",
+   "Und die Antwort, die er fand, war nicht von dieser Erde."
+  ],
+  "chalk": [
+   "1998, ein Ashram in Ahmedabad, in Indien.",
+   "Mit Kreide zeichnete Bapuji Kreise an eine Tafel.",
+   "Um den ersten einen zweiten, um den zweiten einen dritten.",
+   "Gelesen, sagt er, hat er das nicht. Er hat es gesehen.",
+   "Komm, lass uns genau diesen Kreisen nach oben folgen."
+  ],
+  "brahmand": [
+   "Der erste Kreis.",
+   "Unsere Sonne, und alle Planeten, die um sie kreisen.",
+   "Bapuji nennt das ein Brahmand.",
+   "Sein Schöpfer: Shiv, der Formlose."
+  ],
+  "stars": [
+   "Nun schau nach oben.",
+   "Jeder Stern ist eine Sonne.",
+   "Und jede Sonne ein Brahmand."
+  ],
+  "maha": [
+   "Der zweite Kreis.",
+   "Unsere ganze Galaxie: das Maha Brahmand.",
+   "In ihre Mitte schreibt Bapuji einen Namen: Maha Shiv."
+  ],
+  "param": [
+   "Der dritte Kreis.",
+   "Unzählige Galaxien, zusammen: das Param Maha Brahmand.",
+   "Das ist unser Universum."
+  ],
+  "again": [
+   "Bapuji sagt, dieses Universum gibt es nicht zum ersten Mal.",
+   "Viele Male ist es entstanden und vergangen, und wieder entstanden."
+  ],
+  "multiverse": [
+   "Der vierte Kreis.",
+   "Über dem Universum ein größeres Universum.",
+   "Und darüber ein noch größeres.",
+   "Siebzehn Schichten der Schöpfung.",
+   "Zusammen bilden sie ein Multiversum."
+  ],
+  "had": [
+   "So gewaltig.",
+   "Und doch, sagt Bapuji, ist selbst dies Had: das Begrenzte.",
+   "Denn alles, was hier entsteht, vergeht eines Tages."
+  ],
+  "peedhi": [
+   "Und es gibt nicht nur ein Multiversum, sagt Bapuji. Es gibt unendlich viele.",
+   "Über ihnen erheben sich Generationen von Schöpfern.",
+   "Die erste.",
+   "Die zweite.",
+   "Die dritte.",
+   "Kreis um Kreis, bis zur einundzwanzigsten.",
+   "Und noch darüber hinaus?"
+  ],
+  "behad": [
+   "Behad."
+  ],
+  "light": [
+   "Das, was keine Grenze hat.",
+   "Dort, sagt Bapuji, gibt es weder Geburt noch Tod.",
+   "Nur Param Prakash, das höchste Licht: rein, weiß, still.",
+   "Die Quelle aller Schöpfung.",
+   "In diesem Licht ist der Höchste Vater aller: die Allmächtige Autorität."
+  ],
+  "you": [
+   "Und du?",
+   "Du bist nicht dieser Körper.",
+   "Du bist eine Seele.",
+   "Ein Punkt aus reinem weißem Licht."
+  ],
+  "rest": [
+   "Schließe sanft die Augen.",
+   "Verweile einfach eine Minute lang in diesem Licht."
+  ],
+  "still": [
+   "Ich bin nicht dieser Körper.",
+   "Ich bin eine Seele.",
+   "Zwischen meinen Augenbrauen ein Punkt aus reinem weißem Licht.",
+   "Im reinen Licht des Paramdham erinnere ich mich an den Höchsten Vater.",
+   "Kein Wunsch. Vollkommene Stille.",
+   "Behad ki Paramshanti.",
+   "Behad ki Param Maha Shanti, allen Seelen."
+  ],
+  "return": [
+   "Öffne langsam die Augen.",
+   "Schau hinunter. Dieselbe Erde.",
+   "Doch jetzt leuchtet auf ihr ein Licht mehr: deines."
+  ],
+  "change": [
+   "Bapuji sagt: nicht Zerstörung, sondern Verwandlung.",
+   "Wenn Hunderttausende Seelen gemeinsam den Entschluss zu Paramshanti fassen,",
+   "kann sich die ganze Welt verändern."
+  ],
+  "give": [
+   "Ein barfüßiger Junge stellte dem Himmel einst eine Frage.",
+   "Die Antwort, die er fand, ist ein Segen:",
+   "für jeden Fuß, in dem noch ein Dorn steckt.",
+   "Gib diesen Segen an einen Menschen weiter."
+  ],
+  "shanti": [
+   "Behad ki Paramshanti."
+  ]
+ },
+ "terms": {
+  "1": {
+   "t": "Brahmand",
+   "g": "Eine Sonne, ihre Planeten und deren feinstoffliche Welten"
+  },
+  "2": {
+   "t": "Maha Brahmand",
+   "g": "Milliarden Brahmands: eine ganze Galaxie"
+  },
+  "3": {
+   "t": "Param Maha Brahmand",
+   "g": "Unzählige Galaxien: unser Universum"
+  },
+  "4": {
+   "t": "Multiversum",
+   "g": "Universum über Universum, in siebzehn Schichten"
+  }
+ },
+ "names": {
+  "shiv": "Shiv",
+  "mahashiv": "Maha Shiv",
+  "had": "Had"
+ },
+ "behad": {
+  "t": "Behad",
+  "g": "Das Grenzenlose. Das Unendliche."
+ },
+ "sci": {
+  "brahmand": "Bei anderen Sternen wurden mehr als 6.000 Planeten entdeckt. Leben auf ihnen ist bisher nicht bestätigt.",
+  "maha": "Die Milchstraße hat etwa 100 bis 400 Milliarden Sterne. Das erste Bild des Schwarzen Lochs in ihrer Mitte erschien 2022.",
+  "param": "Der Teil des Universums, den man beobachten kann, hat einen Durchmesser von etwa 93 Milliarden Lichtjahren.",
+  "again": "Modelle eines Universums, das immer wieder neu entsteht, wurden vorgeschlagen; bewiesen ist keines.",
+  "multiverse": "Das Multiversum ist eine Hypothese. Belege dafür gibt es bisher nicht."
+ },
+ "end": {
+  "shanti": "Paramshanti",
+  "shantiG": "Höchster Frieden",
+  "give": "Schenke dieses Licht einem Menschen.",
+  "whatsapp": "Per WhatsApp senden",
+  "copy": "Link kopieren",
+  "copied": "Link kopiert",
+  "share": "Eine Reise von der Erde bis zum Behad, dem Grenzenlosen, so wie Bapuji Dashrathbhai Patel sie beschreibt. Nimm dir ein paar Minuten dafür.",
+  "read": "Weiterlesen",
+  "bookNote": "Ein kostenloses Buch von Bapuji Dashrathbhai Patel",
+  "openBook": "Das Buch öffnen",
+  "go": "Der Weg geht weiter",
+  "site": "Alle kostenlosen Bücher und Lehren",
+  "siteNote": "paramshantiblogs.org, auf Deutsch",
+  "night": "Live-Meditation am Abend mit Shri Anant Patel",
+  "morning": "Live-Meditation am Morgen mit Smt Sakshi Patel",
+  "localTime": "Auf YouTube, bei dir um {t}",
+  "course": "Der kostenlose 10-Tage-Kurs",
+  "courseNote": "Behad Ka Param Gyan, vom ersten Tag an",
+  "map": "Die ganze Karte, wie Bapuji sie beschreibt",
+  "levels": [
+   [
+    "Brahmand",
+    "Eine Sonne, ihre Planeten und deren feinstoffliche Welten",
+    "Schöpfer: Shiv"
+   ],
+   [
+    "Maha Brahmand",
+    "Eine ganze Galaxie",
+    "Schöpfer: Maha Shiv"
+   ],
+   [
+    "Param Maha Brahmand",
+    "Ein ganzes Universum",
+    "Schöpfer: Param Maha Shiv"
+   ],
+   [
+    "Multiversum",
+    "Siebzehn Schichten der Schöpfung, G1 bis G17",
+    "Schöpfer: der Herr der ersten Generation"
+   ],
+   [
+    "Die Generationen",
+    "Über unendlich vielen Multiversen: Generationen von Schöpfern",
+    "Jede Generation hat ihren eigenen Herrn"
+   ],
+   [
+    "Behad",
+    "Höchstes Licht, grenzenlos und unendlich",
+    "Der Höchste Vater aller: die Allmächtige Autorität"
+   ]
+  ],
+  "who": "Wer ist Bapuji?",
+  "photo": "Bapuji Dashrathbhai Patel",
+  "who1": "Bapuji Dashrathbhai Patel ist ein spiritueller Lehrer aus Gujarat in Indien. Er wurde am 13. Dezember 1956 im Dorf Akhaj im Distrikt Mehsana geboren. In Ahmedabad war er Anwalt für Einkommensteuerrecht, bevor er sein Leben der Meditation und dem Behad Ka Param Gyan widmete, dem höchsten Wissen vom Grenzenlosen.",
+  "who2": "1997 gründete er in Chenpur, Ahmedabad, die Vishwa Parivartak Iswariya Vidhyalay. Heute führen Shri Anant Patel und Smt Sakshi Patel sein Werk fort. Dieses Wissen ist für jede Seele kostenlos.",
+  "source": "Die Beschreibung der Schöpfung auf dieser Reise ist Bapuji Dashrathbhai Patels eigener Bericht von dem, was er erfahren hat. Jede mit Kreide gezogene Linie gehört zu diesem Bericht. Diese Seite stellt ihn nicht als gesicherte Wissenschaft dar; was die Wissenschaft gemessen hat, ist gesondert angegeben, in kleiner Schrift.",
+  "science": "Die Erde, ihre Wolken und ihre nächtlichen Lichter sind echte Aufnahmen der NASA. Die Planeten stehen ungefähr in der Richtung, in der sie sich heute befinden; Entfernungen und Größen wurden verändert, damit man sie sehen kann. Die Sonne, die anderen Planeten, die Sterne, die Galaxie, das Universum und das Multiversum sind Computerzeichnungen. Die weißen Lichter in der letzten Szene drücken einen Gedanken aus; sie stehen nicht für eine bestimmte Zahl von Menschen.",
+  "full": "Den ganzen Text lesen",
+  "again": "Die Reise noch einmal ansehen",
+  "bookEn": "Auf Englisch"
+ },
+ "voice": {
+  "earth": [
+   [
+    0.35,
+    3.07
+   ]
+  ],
+  "child": [
+   [
+    3.93,
+    9.84
+   ],
+   [
+    10.6,
+    15.94
+   ],
+   [
+    16.9,
+    19.26
+   ]
+  ],
+  "answer": [
+   [
+    20.12,
+    24.27
+   ],
+   [
+    25.08,
+    28.33
+   ]
+  ],
+  "chalk": [
+   [
+    29.19,
+    33.23
+   ],
+   [
+    33.79,
+    36.83
+   ],
+   [
+    37.59,
+    40.72
+   ],
+   [
+    41.61,
+    44.68
+   ],
+   [
+    45.63,
+    48.76
+   ]
+  ],
+  "brahmand": [
+   [
+    49.62,
+    50.49
+   ],
+   [
+    51.24,
+    53.9
+   ],
+   [
+    54.63,
+    56.49
+   ],
+   [
+    56.97,
+    59.52
+   ]
+  ],
+  "stars": [
+   [
+    60.38,
+    61.53
+   ],
+   [
+    62.54,
+    63.9
+   ],
+   [
+    64.6,
+    65.94
+   ]
+  ],
+  "maha": [
+   [
+    66.8,
+    67.65
+   ],
+   [
+    68.38,
+    71.42
+   ],
+   [
+    72.53,
+    75.77
+   ]
+  ],
+  "param": [
+   [
+    76.63,
+    77.43
+   ],
+   [
+    78.37,
+    82.53
+   ],
+   [
+    83.54,
+    85.24
+   ]
+  ],
+  "again": [
+   [
+    86.1,
+    90.65
+   ],
+   [
+    91.42,
+    96.0
+   ]
+  ],
+  "multiverse": [
+   [
+    96.86,
+    97.78
+   ],
+   [
+    98.89,
+    102.05
+   ],
+   [
+    103.02,
+    105.28
+   ],
+   [
+    106.39,
+    108.18
+   ],
+   [
+    109.27,
+    111.4
+   ]
+  ],
+  "had": [
+   [
+    112.26,
+    113.049
+   ],
+   [
+    114.16,
+    119.0
+   ],
+   [
+    120.03,
+    122.9
+   ]
+  ],
+  "peedhi": [
+   [
+    123.76,
+    131.33
+   ],
+   [
+    132.44,
+    135.48
+   ],
+   [
+    136.37,
+    137.02
+   ],
+   [
+    137.84,
+    138.46
+   ],
+   [
+    139.219,
+    139.709
+   ],
+   [
+    140.439,
+    143.249
+   ],
+   [
+    144.289,
+    145.339
+   ]
+  ],
+  "behad": [
+   [
+    146.199,
+    146.679
+   ]
+  ],
+  "light": [
+   [
+    147.539,
+    149.569
+   ],
+   [
+    150.549,
+    155.169
+   ],
+   [
+    155.889,
+    162.159
+   ],
+   [
+    163.169,
+    164.519
+   ],
+   [
+    165.499,
+    170.989
+   ]
+  ],
+  "you": [
+   [
+    171.799,
+    172.429
+   ],
+   [
+    173.539,
+    175.119
+   ],
+   [
+    176.229,
+    177.579
+   ],
+   [
+    178.689,
+    181.569
+   ]
+  ],
+  "rest": [
+   [
+    182.429,
+    183.869
+   ],
+   [
+    184.839,
+    188.389
+   ]
+  ],
+  "still": [
+   [
+    189.249,
+    190.889
+   ],
+   [
+    191.999,
+    193.299
+   ],
+   [
+    194.339,
+    199.129
+   ],
+   [
+    200.189,
+    205.219
+   ],
+   [
+    206.219,
+    209.509
+   ],
+   [
+    210.559,
+    212.329
+   ],
+   [
+    213.309,
+    216.959
+   ]
+  ],
+  "return": [
+   [
+    217.819,
+    219.179
+   ],
+   [
+    220.119,
+    222.709
+   ],
+   [
+    223.709,
+    227.739
+   ]
+  ],
+  "change": [
+   [
+    228.599,
+    232.869
+   ],
+   [
+    233.729,
+    238.209
+   ],
+   [
+    238.919,
+    240.739
+   ]
+  ],
+  "give": [
+   [
+    241.599,
+    244.799
+   ],
+   [
+    245.709,
+    247.919
+   ],
+   [
+    248.779,
+    251.559
+   ],
+   [
+    252.479,
+    255.179
+   ]
+  ],
+  "shanti": [
+   [
+    256.039,
+    257.619
+   ]
+  ]
+ }
+}

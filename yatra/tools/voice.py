@@ -37,7 +37,7 @@ def pitch(x, sr):
 def main(code, files):
     L = json.load(open(f'{ROOT}/lang/{code}.json', encoding='utf-8')); say = spoken(code); SR = 24000; out = [np.zeros(int(.3 * SR), np.float32)]; pos = .3; cues = {}; worst = []; tone = []; fix = json.load(open(PATCH, encoding='utf-8')).get(code, {}) if os.path.exists(PATCH) else {}
     for ids, f in zip(PARTS, files):
-        a, sr = rd(f); assert sr == SR, sr; keys = [(b, i) for b in ids for i in range(len(L['beats'][b]))]; lines = [say.get(f'{b}.{i}', L['beats'][b][i]) for b, i in keys]; seg, pace = align(a, sr, lines)
+        a, sr = rd(f); assert sr == SR, sr; keys = [(b, i) for b in ids for i in range(len(L['beats'][b]))]; lines = [say.get(f'{b}.{i}', L['beats'][b][i]) for b, i in keys]; seg, pace = align(a, sr, [fix.get(f'{b}.{i}', {}).get('was') or t for (b, i), t in zip(keys, lines)])  # was: पुरानी रिकॉर्डिंग में जो बोला गया था
         act = np.concatenate([a[int(s * SR):int(e * SR)] for s, e in seg]); g = 10 ** (-19.5 / 20) / np.sqrt((act ** 2).mean() + 1e-9)
         for n, ((b, i), (s, e), t) in enumerate(zip(keys, seg, lines)):
             src, gg = a, g

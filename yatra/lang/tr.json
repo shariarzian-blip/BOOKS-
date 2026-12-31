@@ -1,0 +1,561 @@
+{
+ "code": "tr",
+ "name": "Türkçe",
+ "ui": {
+  "by": "Bapuji Dashrathbhai Patel’in Sonsuz Bilgisi’nde bir yolculuk",
+  "title": "Sınırdan Sınırsıza",
+  "lead": "Bir zamanlar yalınayak bir çocuk gökyüzüne bir soru sordu. Cevap onu yıldızların da, çoklu evrenin de ötesine götürdü.",
+  "go": "Yolculuğa başlayın",
+  "meta": "Yaklaşık {n} dakika, sesli",
+  "choose": "Dilinizi seçin",
+  "you": "Buradasınız",
+  "science": "Bilim:",
+  "prev": "Geri",
+  "next": "İleri",
+  "pause": "Duraklat",
+  "play": "Oynat",
+  "sound": "Ses",
+  "close": "Kapat",
+  "longer": "4 dakika daha kalın",
+  "onward": "Devam edin"
+ },
+ "beats": {
+  "earth": [
+   "Uzaktan bakınca ne kadar güzel bu Dünya."
+  ],
+  "child": [
+   "Ama aşağıda, kızgın toprağın üstünde, küçük bir çocuk yalınayak duruyordu.",
+   "Açlığı görmüştü. Acıyı görmüştü. Ve gökyüzüne sordu:",
+   "“Tanrım, neden böyle bir dünya yarattın?”"
+  ],
+  "answer": [
+   "O çocuk büyüdü ve Bapuji Dashrathbhai Patel adıyla anılır oldu.",
+   "Ve bulduğu cevap, bu Dünya’ya ait değildi."
+  ],
+  "chalk": [
+   "Yıl 1998. Hindistan’ın Ahmedabad kentinde bir aşram.",
+   "Bapuji, kara tahtaya tebeşirle daireler çizerdi.",
+   "Bir dairenin çevresinde bir başkası, onun çevresinde bir başkası daha.",
+   "Bunu okumadığını, gördüğünü söyler.",
+   "Gelin, işte o dairelerle birlikte yükselelim."
+  ],
+  "brahmand": [
+   "Birinci daire.",
+   "Güneşimiz ve çevresinde dönen bütün gezegenler.",
+   "Bapuji buna bir Brahmand der.",
+   "Yaratıcısı: suretsiz Shiv."
+  ],
+  "stars": [
+   "Şimdi yukarı bakın.",
+   "Her yıldız bir güneş.",
+   "Ve her güneş, bir Brahmand."
+  ],
+  "maha": [
+   "İkinci daire.",
+   "Bütün galaksimiz: Maha Brahmand.",
+   "Merkezine Bapuji bir isim yazar: Maha Shiv."
+  ],
+  "param": [
+   "Üçüncü daire.",
+   "Sayısız galaksi, hep birlikte: Param Maha Brahmand.",
+   "İşte bizim evrenimiz."
+  ],
+  "again": [
+   "Bapuji der ki: Bu evren ilk kez var olmuyor.",
+   "Defalarca var oldu, yok oldu ve yeniden var oldu."
+  ],
+  "multiverse": [
+   "Dördüncü daire.",
+   "Evrenin üstünde, daha büyük bir evren.",
+   "Onun üstünde, daha da büyüğü.",
+   "Yaratılışın on yedi katmanı.",
+   "Hepsi birlikte, tek bir çoklu evren."
+  ],
+  "had": [
+   "Öylesine engin.",
+   "Yine de Bapuji der ki: Bu bile Had, yani sınırlı olan.",
+   "Çünkü burada var olan her şey, bir gün yok olur."
+  ],
+  "peedhi": [
+   "Bapuji der ki: Çoklu evren de tek değil, sonsuz sayıda çoklu evren var.",
+   "Onların üstünde, yaratıcıların nesilleri yükselir.",
+   "Birinci.",
+   "İkinci.",
+   "Üçüncü.",
+   "Dairenin ötesinde daire, ta yirmi birinci nesle kadar.",
+   "Peki ya onun da ötesi?"
+  ],
+  "behad": [
+   "Behad."
+  ],
+  "light": [
+   "Hiçbir sınırı olmayan.",
+   "Bapuji der ki: Orada ne doğum var, ne ölüm.",
+   "Yalnızca Param Prakash, yüce ışık: saf, beyaz, sessiz.",
+   "Tüm yaratılışın kaynağı.",
+   "Bu ışıktadır herkesin Yüce Babası: Her Şeye Gücü Yeten Otorite."
+  ],
+  "you": [
+   "Ya siz?",
+   "Siz bu beden değilsiniz.",
+   "Siz bir ruhsunuz.",
+   "Saf beyaz ışıktan bir nokta."
+  ],
+  "rest": [
+   "Gözlerinizi usulca kapatın.",
+   "Bir dakika boyunca, yalnızca bu ışıkta dinlenin."
+  ],
+  "still": [
+   "Ben bu beden değilim.",
+   "Ben bir ruhum.",
+   "Kaşlarımın arasında saf beyaz ışıktan bir noktayım.",
+   "Paramdham’ın saf ışığında, Yüce Baba’yı anıyorum.",
+   "Hiçbir arzu yok. Tam bir sessizlik.",
+   "Behad ki Paramshanti.",
+   "Behad ki Param Maha Shanti, tüm ruhlara."
+  ],
+  "return": [
+   "Gözlerinizi yavaşça açın.",
+   "Aşağı bakın. Aynı Dünya.",
+   "Ama şimdi üzerinde bir ışık daha var: sizin ışığınız."
+  ],
+  "change": [
+   "Bapuji der ki: Yıkım değil, dönüşüm.",
+   "Yüz binlerce ruh Paramshanti niyetinde birleştiğinde,",
+   "bütün dünya değişebilir."
+  ],
+  "give": [
+   "Bir zamanlar yalınayak bir çocuk, gökyüzüne bir soru sormuştu.",
+   "Bulduğu cevap bir hayır duasıdır:",
+   "içinde hâlâ bir diken taşıyan her ayak için.",
+   "Bu duayı bir kişiye ulaştırın."
+  ],
+  "shanti": [
+   "Behad ki Paramshanti."
+  ]
+ },
+ "terms": {
+  "1": {
+   "t": "Brahmand",
+   "g": "Bir güneş, gezegenleri ve ince âlemleri"
+  },
+  "2": {
+   "t": "Maha Brahmand",
+   "g": "Milyarlarca Brahmand: bütün bir galaksi"
+  },
+  "3": {
+   "t": "Param Maha Brahmand",
+   "g": "Sayısız galaksi: bizim evrenimiz"
+  },
+  "4": {
+   "t": "Çoklu evren",
+   "g": "Evren üstüne evren, on yedi katman hâlinde"
+  }
+ },
+ "names": {
+  "shiv": "Shiv",
+  "mahashiv": "Maha Shiv",
+  "had": "Had"
+ },
+ "behad": {
+  "t": "Behad",
+  "g": "Sınırsız. Sonsuz."
+ },
+ "sci": {
+  "brahmand": "Başka yıldızların çevresinde 6.000’den fazla gezegen bulundu. Üzerlerinde yaşam olduğu henüz doğrulanmadı.",
+  "maha": "Samanyolu’nda yaklaşık 100 ila 400 milyar yıldız var. Merkezindeki kara deliğin ilk görüntüsü 2022’de yayımlandı.",
+  "param": "Evrenin gözlemlenebilen bölümünün çapı yaklaşık 93 milyar ışık yılıdır.",
+  "again": "Tekrar tekrar oluşan bir evren için modeller öne sürüldü; hiçbiri kanıtlanmadı.",
+  "multiverse": "Çoklu evren bir hipotezdir. Henüz bunun bir kanıtı yok."
+ },
+ "end": {
+  "shanti": "Paramshanti",
+  "shantiG": "Yüce huzur",
+  "give": "Bu ışığı bir kişiye armağan edin.",
+  "whatsapp": "WhatsApp’tan gönderin",
+  "copy": "Bağlantıyı kopyalayın",
+  "copied": "Bağlantı kopyalandı",
+  "share": "Dünya’dan Behad’a, sınırsız olana uzanan bir yolculuk; Bapuji Dashrathbhai Patel’in anlattığı gibi. Birkaç dakikanızı ayırın.",
+  "read": "Okumaya devam edin",
+  "bookNote": "Bapuji Dashrathbhai Patel’in bir kitabı, ücretsiz",
+  "openBook": "Kitabı açın",
+  "go": "Yolun devamı",
+  "site": "Tüm ücretsiz kitaplar ve öğretiler",
+  "siteNote": "paramshantiblogs.org, Türkçe",
+  "night": "Shri Anant Patel ile canlı gece meditasyonu",
+  "morning": "Smt Sakshi Patel ile canlı sabah meditasyonu",
+  "localTime": "YouTube’da, sizin saatinizle {t}",
+  "course": "10 günlük ücretsiz kurs",
+  "courseNote": "Behad Ka Param Gyan, ilk günden itibaren",
+  "map": "Bapuji’nin anlatımıyla haritanın tamamı",
+  "levels": [
+   [
+    "Brahmand",
+    "Bir güneş, gezegenleri ve ince âlemleri",
+    "Yaratıcısı: Shiv"
+   ],
+   [
+    "Maha Brahmand",
+    "Bütün bir galaksi",
+    "Yaratıcısı: Maha Shiv"
+   ],
+   [
+    "Param Maha Brahmand",
+    "Bütün bir evren",
+    "Yaratıcısı: Param Maha Shiv"
+   ],
+   [
+    "Çoklu evren",
+    "Yaratılışın on yedi katmanı, G1’den G17’ye",
+    "Yaratıcısı: birinci neslin efendisi"
+   ],
+   [
+    "Nesiller",
+    "Sonsuz sayıda çoklu evrenin üstünde, yaratıcıların nesilleri",
+    "Her neslin kendi efendisi vardır"
+   ],
+   [
+    "Behad",
+    "Sınırsız, sonsuz, yüce ışık",
+    "Herkesin Yüce Babası: Her Şeye Gücü Yeten Otorite"
+   ]
+  ],
+  "who": "Bapuji kimdir?",
+  "photo": "Bapuji Dashrathbhai Patel",
+  "who1": "Bapuji Dashrathbhai Patel, Hindistan’ın Gujarat eyaletinden manevi bir öğretmendir. 13 Aralık 1956’da Mehsana bölgesindeki Akhaj köyünde doğdu. Hayatını meditasyona ve sınırsızın yüce bilgisi olan Behad Ka Param Gyan’a adamadan önce Ahmedabad’da gelir vergisi avukatıydı.",
+  "who2": "1997’de Ahmedabad’ın Chenpur bölgesinde Vishwa Parivartak Iswariya Vidhyalay’ı kurdu. Bugün onun çalışmalarını Shri Anant Patel ve Smt Sakshi Patel sürdürüyor. Bu bilgi her ruh için ücretsizdir.",
+  "source": "Bu yolculuktaki yaratılış anlatımı, Bapuji Dashrathbhai Patel’in yaşadıklarına dair kendi anlatısıdır. Tebeşirle çizilen her çizgi bu anlatıya aittir. Bu sayfa onu kanıtlanmış bilim olarak sunmaz; bilimin ölçtükleri ayrıca, küçük yazıyla verilmiştir.",
+  "science": "Dünya, bulutları ve gece ışıkları gerçek NASA görüntüleridir. Gezegenler aşağı yukarı bugün bulundukları yönlerdedir; görülebilsinler diye uzaklıkları ve boyutları değiştirilmiştir. Güneş, diğer gezegenler, yıldızlar, galaksi, evren ve çoklu evren bilgisayar çizimleridir. Son sahnedeki beyaz ışıklar bir düşünceyi dile getirir; insan sayısını göstermez.",
+  "full": "Metnin tamamını okuyun",
+  "again": "Yolculuğu yeniden izleyin",
+  "bookEn": "İngilizce"
+ },
+ "voice": {
+  "earth": [
+   [
+    0.35,
+    3.47
+   ]
+  ],
+  "child": [
+   [
+    4.33,
+    9.86
+   ],
+   [
+    10.78,
+    15.61
+   ],
+   [
+    16.71,
+    19.72
+   ]
+  ],
+  "answer": [
+   [
+    20.58,
+    24.65
+   ],
+   [
+    25.53,
+    28.63
+   ]
+  ],
+  "chalk": [
+   [
+    29.49,
+    34.19
+   ],
+   [
+    35.24,
+    38.33
+   ],
+   [
+    39.19,
+    43.46
+   ],
+   [
+    44.45,
+    47.02
+   ],
+   [
+    48.13,
+    51.02
+   ]
+  ],
+  "brahmand": [
+   [
+    51.88,
+    52.74
+   ],
+   [
+    53.71,
+    56.71
+   ],
+   [
+    57.7,
+    59.87
+   ],
+   [
+    60.73,
+    62.92
+   ]
+  ],
+  "stars": [
+   [
+    63.78,
+    64.69
+   ],
+   [
+    65.56,
+    67.08
+   ],
+   [
+    67.72,
+    69.58
+   ]
+  ],
+  "maha": [
+   [
+    70.44,
+    71.28
+   ],
+   [
+    72.2,
+    74.68
+   ],
+   [
+    75.69,
+    79.01
+   ]
+  ],
+  "param": [
+   [
+    79.87,
+    80.78
+   ],
+   [
+    81.55,
+    86.27
+   ],
+   [
+    87.12,
+    88.41
+   ]
+  ],
+  "again": [
+   [
+    89.27,
+    93.19
+   ],
+   [
+    93.98,
+    98.46
+   ]
+  ],
+  "multiverse": [
+   [
+    99.32,
+    100.54
+   ],
+   [
+    101.34,
+    104.01
+   ],
+   [
+    104.73,
+    106.9
+   ],
+   [
+    107.68,
+    109.97
+   ],
+   [
+    110.88,
+    113.69
+   ]
+  ],
+  "had": [
+   [
+    114.55,
+    115.77
+   ],
+   [
+    116.55,
+    121.69
+   ],
+   [
+    122.34,
+    125.76
+   ]
+  ],
+  "peedhi": [
+   [
+    126.62,
+    132.3
+   ],
+   [
+    133.04,
+    136.44
+   ],
+   [
+    137.22,
+    137.83
+   ],
+   [
+    138.6,
+    139.2
+   ],
+   [
+    139.94,
+    140.52
+   ],
+   [
+    141.24,
+    145.94
+   ],
+   [
+    146.869,
+    148.799
+   ]
+  ],
+  "behad": [
+   [
+    149.659,
+    150.129
+   ]
+  ],
+  "light": [
+   [
+    150.989,
+    152.869
+   ],
+   [
+    153.619,
+    157.139
+   ],
+   [
+    157.759,
+    164.829
+   ],
+   [
+    165.709,
+    167.479
+   ],
+   [
+    168.209,
+    173.799
+   ]
+  ],
+  "you": [
+   [
+    174.659,
+    175.439
+   ],
+   [
+    176.549,
+    178.249
+   ],
+   [
+    179.359,
+    180.939
+   ],
+   [
+    181.749,
+    184.879
+   ]
+  ],
+  "rest": [
+   [
+    185.739,
+    188.349
+   ],
+   [
+    189.459,
+    193.779
+   ]
+  ],
+  "still": [
+   [
+    194.639,
+    196.619
+   ],
+   [
+    197.729,
+    198.659
+   ],
+   [
+    199.769,
+    204.129
+   ],
+   [
+    205.239,
+    209.269
+   ],
+   [
+    210.209,
+    213.699
+   ],
+   [
+    214.809,
+    216.379
+   ],
+   [
+    217.369,
+    220.829
+   ]
+  ],
+  "return": [
+   [
+    221.689,
+    223.979
+   ],
+   [
+    224.969,
+    227.759
+   ],
+   [
+    228.769,
+    233.039
+   ]
+  ],
+  "change": [
+   [
+    233.899,
+    237.269
+   ],
+   [
+    238.279,
+    242.679
+   ],
+   [
+    243.159,
+    245.039
+   ]
+  ],
+  "give": [
+   [
+    245.899,
+    250.359
+   ],
+   [
+    251.349,
+    254.029
+   ],
+   [
+    254.509,
+    258.789
+   ],
+   [
+    259.749,
+    262.119
+   ]
+  ],
+  "shanti": [
+   [
+    262.979,
+    264.489
+   ]
+  ]
+ }
+}

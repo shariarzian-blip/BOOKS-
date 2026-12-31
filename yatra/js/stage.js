@@ -40,10 +40,18 @@ const PLANETS = [
 ];
 
 // बापूजी के मल्टीवर्स चित्र के रंग, उसी क्रम में, काले पर्दे के लिए उजले किए हुए
+const AKHAJ = [23.95, 72.39]; // बापूजी का गाँव
 const CHART = [[1, .86, .25], [.36, .46, .95], [.35, .82, .42], [.72, .50, .36], [.80, .42, .86], [.36, .66, 1], [1, .42, .40], [.30, .62, .70]];
 
+// बड़ा गोला पर्दे पर कहाँ और कितना बड़ा रहे: ऊपर नाम (space.top) और नीचे कथन (space.bottom) की जगह छोड़कर
+export function place(w, h, space) {
+  const portrait = w < h * .85; let Rp = portrait ? Math.min(.445 * w, .285 * h) : Math.min(.33 * h, .3 * w), y = h * (portrait ? .445 : .435);
+  if (space) { const a = space.top, b = h - space.bottom; Rp = Math.min(Rp, Math.max(60, (b - a) / 2.2)); y = clamp(y, a + 1.1 * Rp, Math.max(a + 1.1 * Rp, b - 1.1 * Rp)); }
+  return { portrait, Rp, y };
+}
+
 export async function createStage(canvas, { quality = 'high', days = (Date.now() - Date.UTC(2000, 0, 1, 12)) / 864e5, base = '' } = {}) {
-  const gl = canvas.getContext('webgl2', { antialias: false, alpha: false, powerPreference: 'high-performance', preserveDrawingBuffer: true });
+  const gl = canvas.getContext('webgl2', { antialias: false, alpha: false, powerPreference: 'high-performance', preserveDrawingBuffer: false });
   if (!gl) return null;
   const low = quality === 'low';
   const progs = {};
@@ -159,10 +167,9 @@ export async function createStage(canvas, { quality = 'high', days = (Date.now()
 
   // ---- नाप ----
   let W = 1, H = 1, dpr = 1, asp = 1, Rpx = 100, cp = [0, 0], V = 1; const D = 3.6, F = 1 / Math.tan(19 * RAD); let shift = [0, 0], portrait = true;
-  function resize(w, h, ratio) {
+  function resize(w, h, ratio, space) {
     dpr = ratio; W = Math.round(w * ratio); H = Math.round(h * ratio); if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H; }
-    asp = W / H; portrait = asp < .85;
-    Rpx = portrait ? Math.min(.445 * W, .285 * H) : Math.min(.330 * H, .30 * W); cp = [W * .5, portrait ? H * .555 : H * .565];
+    asp = W / H; const q = place(w, h, space); portrait = q.portrait; Rpx = q.Rp * W / w; cp = [W * .5, H - q.y * H / h];
     V = Rpx / (F / D * H * .5); shift = [cp[0] / W * 2 - 1, cp[1] / H * 2 - 1];
   }
   const project = (C) => { const x = C[0] * V, y = C[1] * V, z = D - C[2] * V; return [(x * F / asp / z + shift[0]) * .5 * W + .5 * W, (y * F / z + shift[1]) * .5 * H + .5 * H, D / z, z]; };
@@ -171,6 +178,8 @@ export async function createStage(canvas, { quality = 'high', days = (Date.now()
 
   // “हर सूर्य, एक ब्रह्माण्ड”: पास के कुछ तारे, जिनके चारों ओर छोटे चॉक के गोले बनते हैं
   const SUNS = (() => { const r = rng(12), o = []; let g = 0; while (o.length < 15 && g++ < 900) { const a = r() * TAU, q = .010 + .046 * Math.sqrt(r()), v = [Math.cos(a) * q, (r() - .5) * .02, Math.sin(a) * q]; if (o.every((w) => Math.hypot(w[0] - v[0], w[2] - v[2]) > .0115)) o.push([...v, r()]); } return o; })();
+  // और भी मल्टीवर्स, चारों ओर: कोई किसी से टकराए नहीं
+  const MANY = (() => { const r = rng(31), o = []; let g = 0; while (o.length < 90 && g++ < 6000) { const q = 1.32 + 6.2 * Math.pow(r(), .8), a = r() * TAU, k = .11 + .44 * Math.pow(r(), 1.7); if (q - k < 1.16) continue; const x = Math.cos(a) * q, y = Math.sin(a) * q; if (o.every((p) => Math.hypot(p[0] - x, p[1] - y) > p[2] + k + .10)) o.push([x, y, k]); } return o.sort((a, b) => Math.hypot(a[0], a[1]) - Math.hypot(b[0], b[1])); })();
   let info = {};
   function draw(s) {
     const t = s.t || 0, u = s.u ?? 0; gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, W, H); gl.disable(gl.DEPTH_TEST); gl.disable(gl.CULL_FACE); cur = null;
@@ -185,7 +194,7 @@ export async function createStage(canvas, { quality = 'high', days = (Date.now()
     const gone = s.veil && (s.veil.white >= 1 || s.veil.irisOn >= 1);
 
     // पंक्ति का घेरा (CSS पिक्सेल: केंद्र, आधी चौड़ाई, आधी ऊँचाई): चॉक की रेखाएँ यहाँ से हट जाती हैं
-    const gp = s.gap && s.gap.a > 0 ? s.gap : null, gap = { uGap: gp ? [gp.x * dpr, H - gp.y * dpr, gp.w * dpr, gp.h * dpr] : [0, 0, 1, 1], uGapA: gp ? gp.a : 0 }; use('chalk', gap); use('veil', gap);
+    const gp = s.gap && s.gap.a > 0 ? s.gap : null, gap = { uGap: gp ? [gp.x * dpr, H - gp.y * dpr, gp.w * dpr, gp.h * dpr] : [0, 0, 1, 1], uGapA: gp ? gp.a : 0, uGapLum: gp ? gp.lum || 0 : 0 }; use('chalk', gap); use('veil', gap);
 
     // ---- पृष्ठभूमि ----
     gl.bindVertexArray(empty); blend('none'); use('back', { uRes: [W, H], uBoard: s.board || 0, uT: t, uDpr: dpr }); gl.drawArrays(gl.TRIANGLES, 0, 3);
@@ -198,13 +207,13 @@ export async function createStage(canvas, { quality = 'high', days = (Date.now()
       const dim = s.dim || 0, g = 1 - .80 * dim;
       // ---- यूनिवर्स का जाल ----
       if (u > 3.02 && u < 6) { const b = s.breath || { r: 1, hue: 0, mix: 0, flash: 0 }; const a = smooth(3.05, 3.6, u) * (1 - smooth(5.02, 5.2, u)) * g; const near = clamp(1 / Math.pow(S[3], .20), .2, 1.6);
-        blend('add'); gl.bindVertexArray(web); use('pts', { ...P, uR: R3, uS: S[3], uC: C[3], uGain: (.40 + 1.5 * (1 - near) + (b.flash || 0) * .5) * a * lerp(.16, 1, smooth(.06, .6, S[3])), uSize: lerp(.7, .92, smooth(.1, .6, S[3])) * lerp(1, 1.9, smooth(1.5, 14, S[3])), uBreath: b.r, uHue: b.hue, uHueMix: b.mix, uMax: 11 }); gl.drawArrays(gl.POINTS, 0, webN);
+        const small = clamp(Rpx / dpr / 165, .42, 1); blend('add'); gl.bindVertexArray(web); use('pts', { ...P, uR: R3, uS: S[3], uC: C[3], uGain: lerp(small * small, 1, smooth(1.5, 6, S[3])) * (1 - .42 * (b.mix || 0)) * (.40 + 1.5 * (1 - near) + (b.flash || 0) * .5) * a * lerp(.16, 1, smooth(.06, .6, S[3])), uSize: lerp(.7, .92, smooth(.1, .6, S[3])) * lerp(1, 1.9, smooth(1.5, 14, S[3])), uBreath: b.r, uHue: b.hue, uHueMix: b.mix, uMax: 11 }); gl.drawArrays(gl.POINTS, 0, webN);
         const c = project(C[3]); if (S[3] < 3) { use('glow', { uPos: [c[0], c[1]], uRes: [W, H], uR: Rpx * 1.25 * S[3] * Math.max(.25, b.r), uCol: b.mix > 0 ? hue(b.hue) : [.42, .46, .95], uGain: .20 * a * (1 + 2.2 * (b.flash || 0)), uCore: 0.001 }); gl.bindVertexArray(empty); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); } }
       // ---- आकाशगंगा ----
       if (u > 2.02 && u < 4.4) { const a = smooth(2.02, 2.3, u) * (1 - smooth(3.75, 4.2, u)) * g, k = S[2]; const far = smooth(26, 2.2, k);
         blend('add'); if (far > .01 && k > .012) { gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, galTex); gl.bindVertexArray(empty); use('disc', { uR: R2, uS: k, uV: V, uD: D, uF: F, uAsp: asp, uExt: 1.12, uC: C[2], uShift: shift, uTex: 0, uGain: lerp(.62, .92, smooth(5, 1.2, k)) * a * far }); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); }
         gl.bindVertexArray(gal); use('pts', { ...P, uR: R2, uS: k, uC: C[2], uGain: lerp(1.0, .30, smooth(9, 1.1, k)) * a * (k < .3 ? lerp(.25, 1, smooth(.01, .3, k)) : 1), uSize: lerp(1.35, .95, far), uMax: 10 }); gl.drawArrays(gl.POINTS, 0, galN);
-        if (k < .06) { const c = project(C[2]); use('glow', { uPos: [c[0], c[1]], uRes: [W, H], uR: 9 * dpr, uCol: [1, 1, 1], uGain: a * smooth(.06, .02, k), uCore: .2 }); gl.bindVertexArray(empty); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); } }
+        if (k < .06) { const c = project(C[2]); use('glow', { uPos: [c[0], c[1]], uRes: [W, H], uR: 9 * dpr, uCol: [1, 1, 1], uGain: a * smooth(.06, .02, k) * (s.breath ? s.breath.r : 1), uCore: .2 }); gl.bindVertexArray(empty); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); } }
       if (s.suns > 0 && u > 2.05 && u < 3.2) { blend('add'); const fade = (1 - smooth(2.62, 2.9, u)) * smooth(2.08, 2.3, u);
         SUNS.forEach((v, i) => { const w = app(R2, [Y[2][0] + v[0], v[1], Y[2][2] + v[2]]), c = project(C[2].map((k, n) => k + w[n] * S[2])); if (c[3] < .4) return; const on = smoother(s.suns * (SUNS.length + 5) - i > 0 ? (s.suns * (SUNS.length + 5) - i) / 5 : 0), sz = (1 + v[3] * .8) * c[2];
           gl.bindVertexArray(empty); use('glow', { uPos: [c[0], c[1]], uRes: [W, H], uR: 15 * dpr * sz, uCol: [lerp(.82, 1, v[3]), lerp(.9, .97, v[3]), 1], uGain: fade * .95, uCore: .15 }); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
@@ -228,17 +237,18 @@ export async function createStage(canvas, { quality = 'high', days = (Date.now()
     const E = s.earth || {}; const ea = s.earthAlpha ?? (1 - smooth(3.0, 3.3, u)); let ec = [cp[0], cp[1]], er = 0, M = null;
     if (ea > .002) {
       const fit = Rpx * .84; let e0; const h = E.hero ?? (1 - smoother(clamp(u, 0, 1)));
-      const hr = portrait ? Math.max(.86 * W, .40 * H) : Math.max(.60 * W, .95 * H), hc = [W * .5, (portrait ? .455 : .385) * H - hr];
-      e0 = [lerp(cp[0], hc[0], h), lerp(cp[1], hc[1], h)]; er = Math.exp(lerp(Math.log(fit), Math.log(hr), h));
-      if (u > 1) { const q = project(C[0]); e0 = [q[0], q[1]]; er = Math.max(fit * S[0] * q[2], PLANETS[2][2] * S[1] * Rpx * (u > 1.2 ? 1 : 0), 1.3 * dpr); }
-      ec = e0; const la = (E.lat ?? you.lat) * RAD, lo = (E.lon ?? you.lon) * RAD; // देखने वाले की जगह सामने
-      const up = E.tiltUp ?? lerp(.10, .62, h); const G = mul(rx(-up), mul(rx(la * lerp(1, .55, h)), ry(-lo - t * .0016 * (E.spin ?? 1)))); M = tr(G);
+      const hr = (portrait ? Math.max(.86 * W, .40 * H) : Math.max(.60 * W, .95 * H)) * (E.zoom || 1), hc = [W * .5, Math.min((portrait ? .455 : .385) * H, s.heroTop ? H - s.heroTop * dpr : 1e9) - hr];
+      e0 = [lerp(cp[0], hc[0], h), lerp(cp[1], hc[1], h) + (s.raise || 0) * H]; er = Math.exp(lerp(Math.log(fit), Math.log(hr), h));
+      if (u > 1) { const q = project(C[0]); e0 = [q[0], q[1]]; er = Math.max(fit * S[0] * q[2] * Math.pow(PLANETS[2][2] * Math.exp(K[1]) / .84, smooth(1.08, 1.95, u)), 1.3 * dpr); }
+      ec = e0; const bk = E.boy ? E.boy.turn : 0, turn = (((AKHAJ[1] - you.lon) % 360) + 540) % 360 - 180; const la = (E.lat ?? lerp(you.lat, AKHAJ[0], bk)) * RAD, lo = (E.lon ?? you.lon + turn * bk) * RAD; // देखने वाले की जगह सामने; बालक की बात पर आखज गाँव सामने
+      const up = E.tiltUp ?? lerp(.10, portrait ? .62 : lerp(.62, 1.02, bk), h); const G = mul(rx(-up), mul(rx(la * lerp(1, .55, h)), ry(-lo - t * .0016 * (E.spin ?? 1)))); M = tr(G);
       const sun = norm(E.sun || (u > 1.1 ? app(R1, planetAt(2)).map((v) => -v) : [-.72, .30, .10])); const mixS = smooth(1.05, 1.7, u); const sv = norm((E.sun || [-.80, .34, .16]).map((v, i) => lerp(v, sun[i], mixS)));
       if (er > 9 * dpr) { ['day', 'lights', 'clouds'].forEach((n, i) => { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, tex[n]); }); blend('over'); gl.bindVertexArray(empty);
         gl.enable(gl.SCISSOR_TEST); const m = er * 1.42; const x0 = clamp(Math.floor(ec[0] - m), 0, W), y0 = clamp(Math.floor(ec[1] - m), 0, H); gl.scissor(x0, y0, Math.max(0, clamp(Math.ceil(ec[0] + m), 0, W) - x0), Math.max(0, clamp(Math.ceil(ec[1] + m), 0, H) - y0));
         use('earth', { uRes: [W, H], uDay: 0, uLights: 1, uClouds: 2, uC: ec, uRad: er, uAlpha: ea, uT: t, uReady: earthReady, uNight: E.night || 0, uDpr: dpr, uM: M, uSun: sv, uYou: geo(you.lat, you.lon), uWave: E.wave || 0, uWaveAmp: E.waveAmp || 0, uLift: E.lift || 0 }); gl.drawArrays(gl.TRIANGLES, 0, 3); gl.disable(gl.SCISSOR_TEST);
         if (E.souls > 0 && soulN) { blend('add'); gl.bindVertexArray(souls); use('soul', { uMi: G, uC: ec, uRes: [W, H], uRad: er, uWave: E.soulWave || 0, uDpr: dpr, uAlpha: E.souls * ea, uT: t, uYou: geo(you.lat, you.lon) }); gl.drawArrays(gl.POINTS, 0, soulN); }
       } else { blend('over'); gl.bindVertexArray(empty); use('ball', { uPos: ec, uRes: [W, H], uR: Math.max(er, 1.3 * dpr) * 1.08, uCol: PLANETS[2][3], uCol2: PLANETS[2][4], uBand: 0, uSeed: 2, uSun: sv, uAlpha: ea, uRing: 0, uPx: Math.max(er, 1.3 * dpr) }); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); }
+      if (E.boy && E.boy.a > 0) { const b = app(G, geo(AKHAJ[0], AKHAJ[1])); if (b[2] > .1) { blend('add'); gl.bindVertexArray(empty); use('glow', { uPos: [ec[0] + b[0] * er, ec[1] + b[1] * er], uRes: [W, H], uR: 30 * dpr, uCol: [1, 1, 1], uGain: E.boy.a, uCore: .15 }); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); } }
       var youN = app(G, geo(you.lat, you.lon));
     }
 
@@ -247,17 +257,22 @@ export async function createStage(canvas, { quality = 'high', days = (Date.now()
       for (const q of s.circles) { const c = q.j === 0 ? [ec[0], ec[1], 1] : project(C[q.j]); const raw = (q.j === 0 ? er * 1.13 : Rpx * 1.075 * S[q.j]) * (q.m || 1); const min = (q.m || 1) > 1 || q.j === 4 ? 0 : 11 * dpr; const r = Math.max(raw, min); if (r > Math.hypot(W, H) * 1.2) continue;
         const old = (q.j === 4 ? 1 : 1 - smooth(q.j + 2.15 - (q.j === 3 ? .1 : 0), q.j + 2.6 - (q.j === 3 ? .4 : 0), u)) * ((q.m || 1) > 1 ? smooth(14 * dpr, 60 * dpr, r) : 1), a = q.a * old; circ[q.j] = { x: c[0], y: c[1], r, a }; if (a <= .003 || q.d <= 0) continue; const wide = lerp(2.0, 4.3, smooth(12 * dpr, 90 * dpr, r)) * dpr * (portrait ? 1 : 1.15);
         use('chalk', { uRes: [W, H], uMode: 0, uCp: [c[0], c[1]], uRp: r, uW: wide, uDraw: q.d, uSeed: .13 + q.j * .41 + ((q.m || 1) - 1) * 1.7, uCol: [.95, .97, 1], uAlpha: a, uDpr: dpr, uWob: smooth(10 * dpr, 60 * dpr, r) }); gl.drawArrays(gl.TRIANGLE_STRIP, 0, (SEG + 1) * 2); } }
+    if (s.many > 0) { blend('add'); gl.bindVertexArray(ribbon); const r0 = Rpx * 1.075 * S[4]; MANY.forEach(([x, y, k], n) => { const px = cp[0] + x * r0, py = cp[1] + y * r0, r = k * r0; if (px < -r || px > W + r || py < -r || py > H + r) return; const d = smooth(n * .006, n * .006 + .5, s.many), a = Math.min(1, s.many * 1.4); if (d <= 0) return;
+        use('chalk', { uRes: [W, H], uMode: 0, uCp: [px, py], uRp: r, uW: lerp(1.6, 2.8, k / .55) * dpr, uDraw: d, uSeed: n * .29, uCol: [.95, .97, 1], uAlpha: a * lerp(.42, .85, k / .55), uDpr: dpr, uWob: 1 }); gl.drawArrays(gl.TRIANGLE_STRIP, 0, (SEG + 1) * 2);
+        if (r > 9 * dpr) for (const [q, m] of [[.62, 0], [.34, 3]]) { use('chalk', { uRes: [W, H], uMode: 0, uCp: [px, py], uRp: r * q, uW: 1.3 * dpr, uDraw: d, uSeed: n * .41 + q, uCol: CHART[(n + m) % 8].map((c) => lerp(c, 1, .25)), uAlpha: a * .42, uDpr: dpr, uWob: 1 }); gl.drawArrays(gl.TRIANGLE_STRIP, 0, (SEG + 1) * 2); } }); }
     if (s.dust && s.dust.a > 0) { blend('add'); gl.bindVertexArray(dust); use('dust', { uRes: [W, H], uCp: ec, uRp: er * 1.13, uTd: s.dust.t, uDrawT: s.dust.draw, uDpr: dpr, uAlpha: s.dust.a, uScale: s.dust.scale || 1 }); gl.drawArrays(gl.POINTS, 0, dustN); }
 
     // ---- पीढ़ियाँ, बेहद, बिंदु ----
-    const v = s.veil; if (v && (v.rings > 0 || v.white > 0 || v.irisOn > 0 || v.dot > 0)) { blend('over'); gl.bindVertexArray(empty); const dc = v.at || cp;
+    const v = s.veil; if (v && (v.rings > 0 || v.white > 0 || v.irisOn > 0 || v.dot > 0)) { blend('over'); gl.bindVertexArray(empty); const dc = v.at || [cp[0], cp[1] + (s.raise || 0) * H];
       use('veil', { uRes: [W, H], uCp: dc, uRp: Rpx, uA: v.A || 11.7, uRm: 1.075 * S[4], uShow: v.show || 0, uRings: v.rings || 0, uWhite: v.white || 0, uIris: v.iris || 0, uIrisOn: v.irisOn || 0, uDot: v.dot || 0, uPulse: v.pulse || 0, uT: t, uDpr: dpr, uHalo: v.halo ?? 1 }); gl.drawArrays(gl.TRIANGLES, 0, 3); }
     gl.bindVertexArray(null);
-    const rt = portrait ? 2.02 : 1.36; let bg = 0; if (v) { if (v.rings > 0) { const n = Math.floor(Math.max(0, Math.log(rt / Math.max(1e-5, 1.075 * S[4])) * (v.A || 11.7))); bg = Math.pow(clamp((n + 1) / 21), 1.5) * smooth(n + .05, n + .95, v.show || 0) * v.rings; } bg = Math.max(bg, v.white || 0); if (v.irisOn > 0) bg = v.iris > rt ? 1 : 0; }
+    // किसी दूरी पर पृष्ठभूमि कितनी उजली है: उसी से अक्षर काले या सफ़ेद होते हैं
+    const lum = (rt) => { let b = 0; if (v) { if (v.rings > 0) { const n = Math.floor(Math.max(0, Math.log(rt / Math.max(1e-5, 1.075 * S[4])) * (v.A || 11.7))); b = Math.pow(clamp((n + 1) / 21), 1.5) * smooth(n + .05, n + .95, v.show || 0) * v.rings; } b = Math.max(b, v.white || 0); if (v.irisOn > 0) b = v.iris > rt ? 1 : 0; } return b; };
+    const far = gp ? Math.hypot(gp.w * dpr, (gp.y + gp.h) * dpr - (H - cp[1])) / Rpx : portrait ? 2.02 : 1.7, bg = lum(Math.max(.6, far)), top = lum(Math.hypot(W * .5 - 70 * dpr, H - cp[1] - 38 * dpr) / Rpx);
     const css = (x, y) => [x / dpr, (H - y) / dpr];
     const yp = youN ? [ec[0] + youN[0] * er, ec[1] + youN[1] * er, youN[2]] : [ec[0], ec[1], 1];
     const deep = u > 1.25; const c0 = u >= 2 ? project(C[Math.min(Math.floor(u), 4) - 1]) : null;
-    info = { bg, rm: 1.075 * S[4] * Rpx / dpr, you: [...css(...(deep && !E.fixed ? (u < 2 ? ec : u < 5 ? project(C[0]) : cp) : yp)), yp[2]], mark: c0 ? css(c0[0], c0[1]) : null, centre: css(cp[0], cp[1]), Rp: Rpx / dpr, circles: circ.map((c) => c && { p: css(c.x, c.y), r: c.r / dpr, a: c.a }), youGl: yp, portrait };
+    info = { bg, top, u, rm: 1.075 * S[4] * Rpx / dpr, you: [...css(...(deep && !E.fixed ? (u < 2 ? ec : u < 5 ? project(C[0]) : cp) : yp)), yp[2]], mark: c0 ? css(c0[0], c0[1]) : null, centre: css(cp[0], cp[1]), Rp: Rpx / dpr, circles: circ.map((c) => c && { p: css(c.x, c.y), r: c.r / dpr, a: c.a }), youGl: yp, portrait };
     return info;
   }
   const hue = (h) => [0, .33, .67].map((o) => .5 + .5 * Math.cos(TAU * (h + o)));

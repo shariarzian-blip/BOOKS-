@@ -6,8 +6,8 @@ export const ORDER = ['earth', 'child', 'answer', 'chalk', 'brahmand', 'stars', 
 const GAP = { earth: [1.6, .9], child: [.3, 1.1], answer: [.6, 1.3], chalk: [.7, .7], brahmand: [.7, 1.5], stars: [.4, 1.5], maha: [.4, 1.7], param: [.5, 1.3], again: [.4, 2.0], multiverse: [.6, 1.5], had: [.5, 1.6], peedhi: [.7, 2.2], behad: [2.2, 5.6], light: [.3, 1.8], you: [.5, 2.4], rest: [.3, 1.8], still: [0, 0], return: [1.4, 1.4], change: [.4, 1.6], give: [.5, 1.3], shanti: [.9, 3.2] };
 const CPS = { zh: 4.4, ja: 6.2, ko: 6.6, th: 11, hi: 12, mr: 12, bn: 12, gu: 12, ta: 13, te: 12.5, ur: 12, ar: 12, fa: 12.5 };
 
-// सृजन और विसर्जन, बार-बार, हर बार थोड़ा तेज़ (एक सेकंड में दो से कम चमक)। गिनती पर्दे पर नहीं आती: आश्रम की पुस्तकों में संख्या पर दो मत हैं।
-const NC = 9, CYC = Array.from({ length: NC }, (_, k) => 1.12 - .52 * Math.pow(k / (NC - 1), .8)); const CYC_T = CYC.reduce((a, b) => a + b, 0), CYC_IN = .7;
+// सृजन और विसर्जन, बार-बार, हर बार थोड़ा तेज़ (एक चक्र में एक हल्की चमक, एक सेकंड में डेढ़ से कम: आँखों के लिए सुरक्षित)। गिनती पर्दे पर नहीं आती: आश्रम की पुस्तकों में संख्या पर दो मत हैं।
+const NC = 7, CYC = Array.from({ length: NC }, (_, k) => 1.34 - .46 * Math.pow(k / (NC - 1), .8)); const CYC_T = CYC.reduce((a, b) => a + b, 0), CYC_IN = .7;
 
 export function buildTimeline(L, V, { still = 66 } = {}) {
   const cps = CPS[L.code] || 14.5, B = {}; let t = 0;
@@ -65,9 +65,9 @@ export function compile(T) {
     return { drone: smooth(0, 4, t) * clamp(hush) * lerp(.42, .62, smooth(B.chalk.t0, B.brahmand.t0, t)) * (t > s.t0 && t < s.t1 ? 1.05 : 1), pads: v, rise: on(t, P.t0 + .5, P.t1, 3, .12) };
   }
 
-  const breathAt = (t) => { const c0 = B.again.cyc; if (t < c0) return { r: 1, hue: 0, mix: 0, flash: 0, n: 0 }; let x = t - c0; if (x < CYC_IN) return { r: 1 - .985 * smoother(x / CYC_IN), hue: 0, mix: smooth(.2, CYC_IN, x), flash: smooth(.45, CYC_IN, x) * .8, n: 0 };
-    x -= CYC_IN; for (let k = 0; k < NC; k++) { if (x < CYC[k]) { const p = x / CYC[k]; return { r: .015 + .985 * Math.pow(Math.sin(Math.PI * Math.pow(p, .82)), .9), hue: .02 + k * .104, mix: 1, flash: Math.exp(-Math.pow(p / .16, 2)) * .9 + Math.exp(-Math.pow((1 - p) / .10, 2)) * .5, n: k + 1 }; } x -= CYC[k]; }
-    const p = clamp(x / 2.2); return { r: .015 + .985 * (1 - Math.pow(1 - p, 3)), hue: .62, mix: 1 - smooth(0, .5, p), flash: Math.exp(-Math.pow(p / .14, 2)), n: 99 }; };
+  const breathAt = (t) => { const c0 = B.again.cyc; if (t < c0) return { r: 1, hue: 0, mix: 0, flash: 0, n: 0 }; let x = t - c0; if (x < CYC_IN) return { r: 1 - .985 * smoother(x / CYC_IN), hue: 0, mix: smooth(.2, CYC_IN, x), flash: smooth(.3, CYC_IN, x) * .42, n: 0 };
+    x -= CYC_IN; for (let k = 0; k < NC; k++) { if (x < CYC[k]) { const p = x / CYC[k]; return { r: .015 + .985 * Math.pow(Math.sin(Math.PI * Math.pow(p, .82)), .9), hue: .02 + k * .104, mix: 1, flash: Math.exp(-Math.pow(p / .26, 2)) * .42, n: k + 1 }; } x -= CYC[k]; }
+    const p = clamp(x / 2.2); return { r: .015 + .985 * (1 - Math.pow(1 - p, 3)), hue: .62, mix: 1 - smooth(0, .5, p), flash: Math.exp(-Math.pow(p / .26, 2)) * .5, n: 99 }; };
 
   function frame(t, wall = t) {
     const s = { t: wall }, ui = {}; const Y = B.you, RT = B.return, CH = B.change;
@@ -76,11 +76,13 @@ export function compile(T) {
     // गोले
     const draw = (a, d = 1.6) => { const x = clamp((t - a) / d); return x * x * (3 - 2 * x) * .55 + x * .45; }; const shaded = 1 - smooth(l('chalk', 4).t + .6, l('chalk', 4).t + 3.2, t); s.circles = [];
     if (!back) { if (t > C.a) s.circles.push({ j: 0, d: draw(C.a), a: .95 }, { j: 0, m: 1.22, d: draw(C.b, 1.35), a: .92 * shaded }, { j: 0, m: 1.45, d: draw(C.c, 1.5), a: .90 * shaded });
-      for (const j of [1, 2, 3, 4]) if (t > D[j]) { let a = .95; if (j === 3) { const b = breathAt(t); a *= b.n > 0 && b.n < 99 ? .30 : 1; if (b.n === 99) a = .95 * smooth(0, .4, b.r); } if (j === 4) a *= 1 - smooth(pl(4).e, pl(5).e, t); s.circles.push({ j, d: draw(D[j], 1.7), a }); } }
-    if (t > C.a && t < l('brahmand', 1).e) s.dust = { t: t - C.a, draw: 1.6, a: 1 - smooth(l('brahmand', 0).t, l('brahmand', 1).e, t), scale: 1 };
+      for (const j of [1, 2, 3, 4]) if (t > D[j]) { let a = .95; if (j === 2) a *= breathAt(t).r; if (j === 3) { const b = breathAt(t); a *= b.n > 0 && b.n < 99 ? .30 : 1; if (b.n === 99) a = .95 * smooth(0, .4, b.r); } if (j === 4) a *= 1 - smooth(pl(4).e, pl(5).e, t); s.circles.push({ j, d: draw(D[j], 1.7), a }); } }
+    if (t > C.a && t < l('chalk', 4).t + 1.7) s.dust = { t: t - C.a, draw: 1.6, a: 1 - smooth(l('chalk', 4).t - .5, l('chalk', 4).t + 1.7, t), scale: 1 };
     s.suns = clamp((t - l('stars', 1).t - .6) / Math.max(2, l('stars', 2).e - l('stars', 1).t - .4)); if (t > B.param.t0 || t < B.stars.t0) s.suns = 0;
     s.dim = Math.max(on(t, nameAt.shiv - .5, B.stars.t0 + .9, .9, 1.0), on(t, nameAt.mahashiv - .5, B.param.t0 + .7, .9, 1.0), on(t, nameAt.had - .4, P.t0 + .9, .9, 1.0) * .82);
-    s.breath = breathAt(t); s.rings17 = t > B.multiverse.t0 ? 17 * smooth(l('multiverse', 1).t - .2, l('multiverse', 3).e + .1, t) : 0;
+    s.breath = breathAt(t); s.many = on(t, pl(0).t + .7, pl(2).t + .25, 2.2, .8);
+    // बालक: उसके गाँव की जगह एक श्वेत बिंदु
+    if (!back && t < B.chalk.t0 + 1.6) { const c0 = l('child', 0), a0 = l('answer', 0), a1 = l('answer', 1); s.earth = { zoom: 1 + .20 * smooth(c0.t - .5, l('child', 2).e, t), boy: { turn: smoother(clamp((t - c0.t + .8) / 3.6)) * (1 - smoother(clamp((t - a1.t) / (B.chalk.t0 + 1.4 - a1.t)))), a: on(t, c0.t + (c0.e - c0.t) * .42, a1.t + .2, 1.2, 1.2) * (.80 + .20 * Math.sin(t * 1.5)) } }; } s.rings17 = t > B.multiverse.t0 ? 17 * smooth(l('multiverse', 1).t - .2, l('multiverse', 3).e + .1, t) : 0;
     // पीढ़ियाँ → बेहद → बिंदु
     const v = s.veil = { rings: 0, white: 0, irisOn: 0, iris: 0, dot: 0, pulse: 0 };
     if (t > P.t0 && t < B.behad.t1 && !back) { v.rings = smooth(pl(1).e - .3, pl(2).t + .2, t); v.A = 11.7; v.show = shown(t); v.white = smooth(P.t1 - .5, P.t1 + .1, t); }
@@ -88,18 +90,18 @@ export function compile(T) {
     if (t >= Y.t0) { const x = clamp((t - Y.t0 - .2) / Math.max(3, l('you', 2).t + .5 - Y.t0 - .2)); v.irisOn = 1 - smooth(RT.t0 + .2, RT.t0 + 4.2, t); v.iris = t < Y.t1 + 1 ? Math.exp(lerp(Math.log(6.2), Math.log(.012), smoother(x))) * (1 - smooth(l('you', 2).t + .6, l('you', 2).t + 1.6, t)) : 0; v.dot = smooth(l('you', 2).t - .2, l('you', 2).t + 1.0, t); v.halo = 1 - .8 * smooth(RT.t0, RT.t0 + 4, t); if (back) v.dot *= lerp(1, .82, smooth(RT.t0, RT.t0 + 3, t));
       v.pulse = .22 + .10 * Math.sin(t * .37) + .55 * smooth(B.still.t0, B.still.t0 + 40, t) * (1 - smooth(RT.t0, RT.t0 + 3, t)); v.iris = v.irisOn > 0 ? v.iris : 0; }
     // लौटना
-    if (back) { const w = Math.max(0, t - l('change', 1).t), sp = .36; const front = w * sp, wrap = front < Math.PI + .3 ? front : Math.PI + .3 + ((front - Math.PI - .3) % .62); s.earthAlpha = smooth(RT.t0 + .3, RT.t0 + 4.4, t); s.sky = s.earthAlpha;
+    if (back) { const w = Math.max(0, t - l('change', 1).t), sp = .36; const front = w * sp, wrap = front < 2.48 ? front : 1.86 + ((front - 1.86) % .62); // लहरें आख़िर तक उठती रहती हैं s.earthAlpha = smooth(RT.t0 + .3, RT.t0 + 4.4, t); s.sky = s.earthAlpha;
       s.earth = { night: 1, hero: 0, fixed: 1, tiltUp: 0, spin: 0, wave: wrap, waveAmp: smooth(0, 1.2, w), lift: smooth(0, 2, w), souls: smooth(.4, 2, w), soulWave: front * 1.05 }; }
     else if (t >= P.t1) s.earthAlpha = 0;
 
     // ---- अक्षर ----
     let cur = null; for (const id of ORDER) { const b = B[id]; if (t < b.t0 - .2 || t > b.t1 + .2) continue; b.lines.forEach((q, i) => { const nx = b.lines[i + 1]; const end = nx ? nx.t - .12 : Math.min(q.e + 1.15, b.t1 + .1); if (t >= q.t - .12 && t < end) cur = { id, i, text: q.text, a: smooth(q.t - .12, q.t + .25, t) * (1 - smooth(end - .28, end, t)) }; }); }
     ui.sub = cur;
-    ui.lock = null; for (const j of [1, 2, 3, 4]) { const a = on(t, D[j] + .5, lockOut[j] + .7, .8, .7); if (a > 0) ui.lock = { j, a }; }
+    ui.lock = null; for (const j of [1, 2, 3, 4]) { const a = on(t, D[j] + [0, .5, 2.0, 2.6, .5][j], lockOut[j] + .7, .8, .7); if (a > 0) ui.lock = { j, a }; }
     ui.name = null; for (const [k, a, e] of [['shiv', nameAt.shiv, B.stars.t0 + .8], ['mahashiv', nameAt.mahashiv, B.param.t0 + .6], ['had', nameAt.had, P.t0 + .9]]) { const x = on(t, a, e, .15, .7); if (x > 0) ui.name = { k, a: x, w: clamp((t - a) / .95) }; }
     ui.num = null; if (t > NUM[0][0] - .05 && t < NUM_END + .5) { let k = 0; NUM.forEach(([q], i) => { if (t >= q) k = i; }); ui.num = { v: NUM[k][1], a: on(t, NUM[0][0] - .05, NUM_END + .5, .2, .5) }; }
     ui.big = t > l('behad', 0).t - .1 && t < B.light.t0 + .3 ? { a: on(t, l('behad', 0).t - .1, B.light.t0 + .3, 1.1, .9) } : null;
-    ui.you = !back && t > l('answer', 1).e - .8 && t < P.t1 - .5 ? on(t, l('answer', 1).e - .8, P.t1 - .5, .8, .5) * (1 - on(t, P.t0, pl(6).t + .3, .5, .6)) * (s.breath.n > 0 && s.breath.n < 99 ? 0 : 1) * (1 - .85 * on(t, C.a - .3, l('brahmand', 1).t, .5, .8)) : (back ? on(t, l('return', 2).t, CH.t0 + .6, .8, .8) : 0);
+    ui.you = !back && t > l('answer', 1).e - .8 && t < P.t1 - .5 ? on(t, l('answer', 1).e - .8, P.t1 - .5, .8, .5) * (1 - on(t, P.t0, pl(6).t + .9, .5, .6)) * (s.breath.n > 0 && s.breath.n < 99 ? 0 : 1) * (1 - on(t, C.a - .3, l('brahmand', 1).t, .5, .8)) * (1 - on(t, B.param.t0 + .5, l('param', 1).t + 2.4, .5, .6)) : (back ? on(t, l('return', 2).t, CH.t0 + .6, .8, .8) : 0);
     ui.sci = null; for (const [k, a, e] of [['brahmand', D[1] + 1.6, B.stars.t0 + .6], ['stars', l('stars', 1).e, B.stars.t1 + .3], ['maha', D[2] + 1.4, B.param.t0 + .5], ['param', D[3] + 1.6, B.again.t0 + .3], ['again', B.again.cyc + 1.6, B.multiverse.t0 + .4], ['multiverse', D[4] + .6, B.had.t0 + .5]]) { const x = on(t, a, e, .7, .6); if (x > 0) ui.sci = { k, a: x }; }
     ui.step = t < l('brahmand', 0).t ? 0 : t < B.maha.t0 ? 1 : t < B.param.t0 ? 2 : t < B.multiverse.t0 ? 3 : t < P.t1 ? 4 : t < Y.t0 ? 5 : 6;
     ui.still = t >= B.still.t0 && t < B.still.t1 ? t - B.still.t0 : -1;

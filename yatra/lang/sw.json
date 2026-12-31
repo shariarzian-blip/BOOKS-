@@ -1,0 +1,561 @@
+{
+ "code": "sw",
+ "name": "Kiswahili",
+ "ui": {
+  "by": "Safari katika Maarifa Yasiyo na Mipaka ya Bapuji Dashrathbhai Patel",
+  "title": "Zaidi ya Mipaka Yote",
+  "lead": "Siku moja, mvulana aliyekuwa pekupeku aliiuliza mbingu swali. Jibu lilimpeleka mbali zaidi ya nyota, hata zaidi ya Multiverse.",
+  "go": "Anza safari",
+  "meta": "Takriban dakika {n}, pamoja na sauti",
+  "choose": "Chagua lugha yako",
+  "you": "Upo hapa",
+  "science": "Sayansi:",
+  "prev": "Nyuma",
+  "next": "Mbele",
+  "pause": "Sitisha",
+  "play": "Cheza",
+  "sound": "Sauti",
+  "close": "Funga",
+  "longer": "Kaa dakika 4 zaidi",
+  "onward": "Endelea"
+ },
+ "beats": {
+  "earth": [
+   "Tazama kutoka mbali jinsi Dunia hii ilivyo nzuri."
+  ],
+  "child": [
+   "Lakini huko chini, kwenye ardhi inayounguza, mvulana mdogo alikuwa amesimama pekupeku.",
+   "Alishuhudia njaa. Alishuhudia maumivu. Akaiuliza mbingu:",
+   "“Ee Mungu, kwa nini uliumba dunia kama hii?”"
+  ],
+  "answer": [
+   "Mvulana huyo alikua, akaja kuitwa Bapuji Dashrathbhai Patel.",
+   "Na jibu alilolipata halikuwa la Dunia hii."
+  ],
+  "chalk": [
+   "Mwaka 1998. Ashram moja jijini Ahmedabad, India.",
+   "Ubaoni, Bapuji alikuwa akichora miduara kwa chaki.",
+   "Mmoja ukizunguka mwingine, na wa tatu ukiizunguka yote miwili.",
+   "Anasema hakuyasoma haya. Aliyaona.",
+   "Njoo, tupae pamoja na miduara hiyohiyo."
+  ],
+  "brahmand": [
+   "Mduara wa kwanza.",
+   "Jua letu, na kila sayari inayolizunguka.",
+   "Bapuji anayaita haya yote Brahmand moja.",
+   "Muumba wake: Shiv asiye na umbo."
+  ],
+  "stars": [
+   "Sasa tazama juu.",
+   "Kila nyota ni jua.",
+   "Na kila jua ni Brahmand."
+  ],
+  "maha": [
+   "Mduara wa pili.",
+   "Galaksi yetu nzima: Maha Brahmand.",
+   "Katikati yake, Bapuji anaandika jina: Maha Shiv."
+  ],
+  "param": [
+   "Mduara wa tatu.",
+   "Galaksi zisizohesabika, zote pamoja: Param Maha Brahmand.",
+   "Huu ndio ulimwengu wetu."
+  ],
+  "again": [
+   "Bapuji anasema hii si mara ya kwanza kwa ulimwengu huu kuumbwa.",
+   "Umeumbwa na kutoweka mara nyingi, kisha ukaumbwa tena."
+  ],
+  "multiverse": [
+   "Mduara wa nne.",
+   "Juu ya ulimwengu, kuna ulimwengu mkubwa zaidi.",
+   "Na juu ya huo, mwingine mkubwa zaidi.",
+   "Matabaka kumi na saba ya uumbaji.",
+   "Yote pamoja, Multiverse moja."
+  ],
+  "had": [
+   "Ukubwa ulioje.",
+   "Lakini Bapuji anasema, hata hii ni Had, yaani yenye mipaka.",
+   "Kwa maana hapa, kila kinachoumbwa, siku moja hutoweka."
+  ],
+  "peedhi": [
+   "Bapuji anasema, Multiverse nayo si moja tu. Idadi yake haina mwisho.",
+   "Juu ya hizo zote, vinainuka vizazi vya waumba.",
+   "Cha kwanza.",
+   "Cha pili.",
+   "Cha tatu.",
+   "Mduara nje ya mduara, hadi kizazi cha ishirini na moja.",
+   "Na hata zaidi ya hapo?"
+  ],
+  "behad": [
+   "Behad."
+  ],
+  "light": [
+   "Ile isiyo na mpaka wowote.",
+   "Bapuji anasema, huko hakuna kuzaliwa wala kufa.",
+   "Ni Param Prakash tu, nuru kuu: safi, nyeupe, kimya.",
+   "Chanzo cha uumbaji wote.",
+   "Katika nuru hii yumo Baba Mkuu wa wote: Mwenyezi, Mwenye Mamlaka Yote."
+  ],
+  "you": [
+   "Na wewe je?",
+   "Wewe si mwili huu.",
+   "Wewe ni roho.",
+   "Nukta ya nuru nyeupe safi."
+  ],
+  "rest": [
+   "Fumba macho yako taratibu.",
+   "Kwa dakika moja, pumzika tu katika nuru hii."
+  ],
+  "still": [
+   "Mimi si mwili huu.",
+   "Mimi ni roho.",
+   "Nukta ya nuru nyeupe safi katikati ya nyusi zangu.",
+   "Katika nuru safi ya Paramdham, namkumbuka Baba Mkuu.",
+   "Hakuna matamanio. Kimya kabisa.",
+   "Behad ki Paramshanti.",
+   "Behad ki Param Maha Shanti, kwa roho zote."
+  ],
+  "return": [
+   "Fumbua macho yako polepole.",
+   "Tazama chini. Dunia ileile.",
+   "Lakini sasa kuna nuru moja zaidi juu yake: nuru yako."
+  ],
+  "change": [
+   "Bapuji anasema: si maangamizi, bali mabadiliko.",
+   "Mamia ya maelfu ya roho zinapoungana katika azimio la Paramshanti,",
+   "dunia nzima inaweza kubadilika."
+  ],
+  "give": [
+   "Siku moja, mvulana aliyekuwa pekupeku aliiuliza mbingu swali.",
+   "Jibu alilolipata ni baraka:",
+   "kwa kila mguu ambao bado una mwiba ndani yake.",
+   "Ifikishe baraka hii kwa mtu mmoja."
+  ],
+  "shanti": [
+   "Behad ki Paramshanti."
+  ]
+ },
+ "terms": {
+  "1": {
+   "t": "Brahmand",
+   "g": "Jua moja, sayari zake na ulimwengu wake laini"
+  },
+  "2": {
+   "t": "Maha Brahmand",
+   "g": "Mabilioni ya Brahmand: galaksi moja nzima"
+  },
+  "3": {
+   "t": "Param Maha Brahmand",
+   "g": "Galaksi zisizohesabika: ulimwengu wetu"
+  },
+  "4": {
+   "t": "Multiverse",
+   "g": "Ulimwengu juu ya ulimwengu, katika matabaka kumi na saba"
+  }
+ },
+ "names": {
+  "shiv": "Shiv",
+  "mahashiv": "Maha Shiv",
+  "had": "Had"
+ },
+ "behad": {
+  "t": "Behad",
+  "g": "Isiyo na mipaka. Isiyo na mwisho."
+ },
+ "sci": {
+  "brahmand": "Zaidi ya sayari 6,000 zimegunduliwa zikizunguka nyota nyingine. Kuwepo kwa uhai huko bado hakujathibitishwa.",
+  "maha": "Galaksi yetu, Njia Nyeupe, ina nyota takriban bilioni 100 hadi 400. Picha ya kwanza ya shimo jeusi la katikati yake ilitolewa mwaka 2022.",
+  "param": "Sehemu ya ulimwengu inayoweza kuonekana ina upana wa takriban miaka ya nuru bilioni 93.",
+  "again": "Modeli za ulimwengu unaojiunda tena na tena zimependekezwa; hakuna iliyothibitishwa.",
+  "multiverse": "Multiverse ni nadharia tete. Bado hakuna ushahidi wake."
+ },
+ "end": {
+  "shanti": "Paramshanti",
+  "shantiG": "Amani kuu",
+  "give": "Mpe mtu mmoja nuru hii.",
+  "whatsapp": "Tuma kwa WhatsApp",
+  "copy": "Nakili kiungo",
+  "copied": "Kiungo kimenakiliwa",
+  "share": "Safari kutoka Dunia hadi Behad, isiyo na mipaka, kama anavyoieleza Bapuji Dashrathbhai Patel. Itengee dakika chache.",
+  "read": "Endelea kusoma",
+  "bookNote": "Kitabu cha Bapuji Dashrathbhai Patel, bure",
+  "openBook": "Fungua kitabu",
+  "go": "Njia iliyo mbele",
+  "site": "Vitabu na mafundisho yote, bure",
+  "siteNote": "paramshantiblogs.org, kwa Kiswahili",
+  "night": "Tafakari ya usiku ya moja kwa moja pamoja na Shri Anant Patel",
+  "morning": "Tafakari ya asubuhi ya moja kwa moja pamoja na Smt Sakshi Patel",
+  "localTime": "Kwenye YouTube, {t} kwa saa za eneo lako",
+  "course": "Kozi ya bure ya siku 10",
+  "courseNote": "Behad Ka Param Gyan, kuanzia siku ya kwanza",
+  "map": "Ramani kamili, kama anavyoieleza Bapuji",
+  "levels": [
+   [
+    "Brahmand",
+    "Jua moja, sayari zake na ulimwengu wake laini",
+    "Muumba: Shiv"
+   ],
+   [
+    "Maha Brahmand",
+    "Galaksi moja nzima",
+    "Muumba: Maha Shiv"
+   ],
+   [
+    "Param Maha Brahmand",
+    "Ulimwengu mmoja mzima",
+    "Muumba: Param Maha Shiv"
+   ],
+   [
+    "Multiverse",
+    "Matabaka kumi na saba ya uumbaji, G1 hadi G17",
+    "Muumba: bwana wa kizazi cha kwanza"
+   ],
+   [
+    "Vizazi",
+    "Juu ya Multiverse zisizo na mwisho, vizazi vya waumba",
+    "Kila kizazi kina bwana wake"
+   ],
+   [
+    "Behad",
+    "Nuru kuu, isiyo na mipaka, isiyo na mwisho",
+    "Baba Mkuu wa wote: Mwenyezi, Mwenye Mamlaka Yote"
+   ]
+  ],
+  "who": "Bapuji ni nani?",
+  "photo": "Bapuji Dashrathbhai Patel",
+  "who1": "Bapuji Dashrathbhai Patel ni mwalimu wa kiroho kutoka Gujarat, India. Alizaliwa tarehe 13 Desemba 1956 katika kijiji cha Akhaj, wilayani Mehsana. Alikuwa wakili wa kodi ya mapato jijini Ahmedabad kabla ya kuyatoa maisha yake kwa tafakari na kwa Behad Ka Param Gyan, yaani maarifa makuu ya yasiyo na mipaka.",
+  "who2": "Mwaka 1997 alianzisha Vishwa Parivartak Iswariya Vidhyalay huko Chenpur, Ahmedabad. Leo Shri Anant Patel na Smt Sakshi Patel wanaendeleza kazi yake. Maarifa haya ni bure kwa kila roho.",
+  "source": "Maelezo ya uumbaji katika safari hii ni simulizi ya Bapuji Dashrathbhai Patel mwenyewe kuhusu yale aliyoyapitia. Kila mstari uliochorwa kwa chaki ni sehemu ya simulizi hiyo. Ukurasa huu hauyatoi kama sayansi iliyothibitishwa; yaliyopimwa na sayansi yametolewa kando, kwa maandishi madogo.",
+  "science": "Dunia, mawingu yake na taa zake za usiku ni picha halisi za NASA. Sayari zimewekwa takriban katika uelekeo wake wa leo; umbali na ukubwa wake umebadilishwa ili ziweze kuonekana. Jua, sayari nyingine, nyota, galaksi, ulimwengu na Multiverse ni michoro ya kompyuta. Nuru nyeupe katika onyesho la mwisho zinaeleza wazo; si hesabu ya watu.",
+  "full": "Soma maandishi yote",
+  "again": "Tazama safari tena",
+  "bookEn": "Kwa Kiingereza"
+ },
+ "voice": {
+  "earth": [
+   [
+    0.35,
+    4.03
+   ]
+  ],
+  "child": [
+   [
+    4.89,
+    12.21
+   ],
+   [
+    13.32,
+    19.18
+   ],
+   [
+    20.19,
+    23.8
+   ]
+  ],
+  "answer": [
+   [
+    24.66,
+    30.74
+   ],
+   [
+    31.83,
+    34.94
+   ]
+  ],
+  "chalk": [
+   [
+    35.8,
+    42.83
+   ],
+   [
+    43.83,
+    47.65
+   ],
+   [
+    48.44,
+    53.13
+   ],
+   [
+    54.18,
+    57.59
+   ],
+   [
+    58.58,
+    61.43
+   ]
+  ],
+  "brahmand": [
+   [
+    62.29,
+    63.37
+   ],
+   [
+    64.32,
+    67.88
+   ],
+   [
+    68.6,
+    72.12
+   ],
+   [
+    73.15,
+    75.94
+   ]
+  ],
+  "stars": [
+   [
+    76.8,
+    78.11
+   ],
+   [
+    78.99,
+    80.58
+   ],
+   [
+    81.06,
+    83.24
+   ]
+  ],
+  "maha": [
+   [
+    84.1,
+    85.02
+   ],
+   [
+    85.79,
+    89.02
+   ],
+   [
+    89.88,
+    93.71
+   ]
+  ],
+  "param": [
+   [
+    94.57,
+    96.05
+   ],
+   [
+    96.53,
+    101.73
+   ],
+   [
+    102.64,
+    104.54
+   ]
+  ],
+  "again": [
+   [
+    105.4,
+    110.13
+   ],
+   [
+    111.1,
+    115.1
+   ]
+  ],
+  "multiverse": [
+   [
+    115.96,
+    117.47
+   ],
+   [
+    118.58,
+    121.66
+   ],
+   [
+    122.7,
+    125.73
+   ],
+   [
+    126.749,
+    128.979
+   ],
+   [
+    129.999,
+    132.619
+   ]
+  ],
+  "had": [
+   [
+    133.479,
+    134.759
+   ],
+   [
+    135.869,
+    141.759
+   ],
+   [
+    142.819,
+    147.469
+   ]
+  ],
+  "peedhi": [
+   [
+    148.329,
+    154.879
+   ],
+   [
+    155.989,
+    159.779
+   ],
+   [
+    160.589,
+    161.269
+   ],
+   [
+    162.009,
+    162.629
+   ],
+   [
+    163.329,
+    163.919
+   ],
+   [
+    164.669,
+    169.529
+   ],
+   [
+    170.489,
+    171.839
+   ]
+  ],
+  "behad": [
+   [
+    172.699,
+    173.309
+   ]
+  ],
+  "light": [
+   [
+    174.169,
+    176.429
+   ],
+   [
+    177.459,
+    181.439
+   ],
+   [
+    182.539,
+    188.769
+   ],
+   [
+    189.629,
+    191.599
+   ],
+   [
+    192.709,
+    199.109
+   ]
+  ],
+  "you": [
+   [
+    199.919,
+    200.889
+   ],
+   [
+    201.999,
+    203.819
+   ],
+   [
+    204.929,
+    206.909
+   ],
+   [
+    207.689,
+    210.259
+   ]
+  ],
+  "rest": [
+   [
+    211.119,
+    213.009
+   ],
+   [
+    213.839,
+    217.559
+   ]
+  ],
+  "still": [
+   [
+    218.419,
+    220.379
+   ],
+   [
+    221.439,
+    223.429
+   ],
+   [
+    224.539,
+    228.689
+   ],
+   [
+    229.489,
+    234.009
+   ],
+   [
+    235.119,
+    238.679
+   ],
+   [
+    239.789,
+    242.179
+   ],
+   [
+    243.289,
+    248.149
+   ]
+  ],
+  "return": [
+   [
+    249.009,
+    250.869
+   ],
+   [
+    251.689,
+    254.429
+   ],
+   [
+    255.169,
+    260.579
+   ]
+  ],
+  "change": [
+   [
+    261.439,
+    265.749
+   ],
+   [
+    266.569,
+    271.349
+   ],
+   [
+    272.179,
+    274.749
+   ]
+  ],
+  "give": [
+   [
+    275.609,
+    280.319
+   ],
+   [
+    281.299,
+    283.649
+   ],
+   [
+    284.639,
+    287.549
+   ],
+   [
+    288.659,
+    290.829
+   ]
+  ],
+  "shanti": [
+   [
+    291.689,
+    293.699
+   ]
+  ]
+ }
+}
