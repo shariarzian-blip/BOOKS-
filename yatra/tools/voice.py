@@ -46,6 +46,7 @@ def main(code, files):
             tone.append((f'{b}.{i}', pitch(src[int(s * SR):int(e * SR)], SR), t[:40], 20 * np.log10(np.sqrt((src[int(s * SR):int(e * SR)] ** 2).mean()) * gg + 1e-9)))
             r = (e - s) / (weight(t) * pace); worst.append((abs(np.log(r)), f'{b}.{i} x{r:.2f} {e - s:.1f}s {t[:44]}'))
             x = src[max(0, int((s - .05) * SR)):min(len(src), int((e + .11) * SR))].copy() * gg; k = int(.012 * SR); x[:k] *= np.linspace(0, 1, k); k = int(.07 * SR); x[-k:] *= np.linspace(1, 0, k)
+            x *= 10 ** (min(5, max(0, -22.5 - tone[-1][3])) / 20)  # बहुत धीमी पंक्ति थोड़ी ऊँची, ताकि फ़ोन पर भी सुनाई दे
             lead = .05 if s >= .05 else s; cues.setdefault(b, []).append([round(pos + lead, 3), round(pos + lead + e - s, 3)]); out.append(x); pos += len(x) / SR
             same = n + 1 < len(keys) and keys[n + 1][0] == b; gap = min(.95, max(.32, (seg[n + 1][0] - seg[n][1] if n + 1 < len(seg) else .6) - .16)) if same else .7; z = np.zeros(int(gap * SR), np.float32); out.append(z); pos += len(z) / SR
     y = np.concatenate(out); y = np.tanh(y * 1.05) / np.tanh(1.05) if np.abs(y).max() > .98 else y; y *= min(1, .89 / np.abs(y).max())
